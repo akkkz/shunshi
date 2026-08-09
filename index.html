@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>顺时 · 中医调理起居录</title>
+<style>
+:root{
+  --paper:#F6F1E6;
+  --paper-2:#FDFBF5;
+  --ink:#2A2723;
+  --ink-2:#5C564E;
+  --ink-3:#8C8478;
+  --green:#2F4A3C;
+  --green-2:#4A6B58;
+  --green-soft:#E4EBE4;
+  --ochre:#A6503A;
+  --ochre-soft:#F2E3DC;
+  --navy:#2B3D5B;
+  --line:rgba(47,74,60,.14);
+  --line-2:rgba(47,74,60,.07);
+  --seal:#B03A2E;
+  --shadow:0 1px 2px rgba(60,50,35,.04),0 8px 24px -12px rgba(60,50,35,.18);
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --zoom:1;
+  --grad-a:#33513F; --grad-b:#28402F;
+  --ochre-line:rgba(166,80,58,.24); --dash:rgba(47,74,60,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  zoom:var(--zoom);
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 18% 12%,rgba(255,255,255,.55),transparent 42%),
+    radial-gradient(circle at 82% 78%,rgba(214,205,186,.28),transparent 48%);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15.5px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1220px;margin:0 auto;padding:40px 32px 96px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.brand{display:flex;align-items:center;gap:16px}
+.seal{
+  width:50px;height:50px;flex:none;border-radius:4px;background:var(--seal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);color:#FBF6EC;font-size:21px;letter-spacing:1px;
+  line-height:1.05;text-align:center;padding:5px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);
+}
+.brand h1{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:5px;line-height:1.2}
+.brand .sub{font-size:12.5px;color:var(--ink-3);letter-spacing:2.5px;margin-top:3px}
+.hdr-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---------- buttons ---------- */
+button{font-family:inherit;font-size:13.5px;cursor:pointer;border:none;background:none;color:inherit}
+.btn{
+  padding:8px 16px;border-radius:3px;border:1px solid var(--line);
+  background:var(--paper-2);color:var(--ink-2);letter-spacing:1px;
+  transition:.18s ease;white-space:nowrap;
+}
+.btn:hover{border-color:var(--green-2);color:var(--green);background:#fff}
+.btn.solid{background:var(--green);color:#F4F0E6;border-color:var(--green)}
+.btn.solid:hover{background:var(--green-2);color:#fff}
+.btn.ghost{border-color:transparent;color:var(--ink-3)}
+.btn.ghost:hover{color:var(--ochre);border-color:var(--line-2)}
+.btn.sm{padding:5px 11px;font-size:12.5px}
+
+/* ---------- section ---------- */
+section{margin-top:38px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sec-head h2{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:3px;color:var(--green);white-space:nowrap}
+.sec-head .rule{flex:1;height:1px;background:var(--line-2)}
+.sec-head .meta{font-size:12.5px;color:var(--ink-3);letter-spacing:1px}
+
+/* ---------- solar term ---------- */
+.term{
+  display:grid;grid-template-columns:132px 1fr;gap:0;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:5px;
+  overflow:hidden;box-shadow:var(--shadow);margin-top:26px;
+}
+.term-l{
+  background:linear-gradient(160deg,var(--grad-a,#33513F),var(--grad-b,#28402F));
+  color:#EFE9DA;padding:22px 18px;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+}
+.term-l .nm{font-family:var(--serif);font-size:34px;letter-spacing:5px;font-weight:600;text-indent:5px}
+.term-l .dt{font-size:11.5px;letter-spacing:1.5px;opacity:.66}
+.term-r{padding:22px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.term-r .tip{font-family:var(--serif);font-size:17px;line-height:1.95;color:var(--ink-2)}
+.term-r .nxt{font-size:12.5px;color:var(--ink-3);letter-spacing:.8px}
+
+/* ---------- 日签 ---------- */
+.daily{
+  margin-top:12px;padding:15px 24px;border-radius:5px;
+  background:var(--paper-2);border:1px solid var(--line-2);
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.daily .q{
+  font-family:var(--serif);font-size:17px;color:#6F6B61;
+  letter-spacing:2.5px;line-height:1.95;font-weight:400;
+}
+.daily .src{font-size:12px;color:#B5AC9C;letter-spacing:1.2px;white-space:nowrap;font-family:var(--serif)}
+
+/* ---------- 疗程 ---------- */
+.course{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:6px;
+  padding:20px 24px;box-shadow:var(--shadow);
+}
+.crow{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.cbig{display:flex;flex-direction:column;gap:3px}
+.cbig .lab{font-size:12px;color:var(--ink-3);letter-spacing:2px}
+.cbig .v{display:flex;align-items:baseline;gap:8px}
+.cbig .n{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--green);line-height:1}
+.cbig .u{font-family:var(--serif);font-size:15px;color:var(--ink-2);letter-spacing:2px}
+.cbig.warn .n{color:var(--ochre)}
+.cstats{display:flex;gap:28px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+.cstats div{display:flex;flex-direction:column;gap:2px}
+.cstats b{font-family:var(--serif);font-size:17px;color:var(--green);font-weight:600;letter-spacing:.5px}
+.cbar{height:9px;border-radius:5px;background:var(--green-soft);margin-top:18px;overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--green);border-radius:5px;transition:width .45s ease}
+.cmeta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;color:var(--ink-3);font-family:var(--serif);letter-spacing:.5px}
+.calert{
+  margin-top:16px;padding:11px 15px;border-radius:4px;
+  background:var(--ochre-soft);border:1px solid var(--ochre-line);
+  font-size:13px;color:var(--ochre);line-height:1.75;
+}
+.calert.g{background:var(--green-soft);border-color:var(--line);color:var(--green)}
+.cpast{margin-top:12px;font-size:12px;color:var(--ink-3);letter-spacing:.3px}
+
+/* ---------- 方药流转图 ---------- */
+.tree{overflow-x:auto;padding-bottom:4px}
+.tgrid{display:grid;gap:5px;min-width:min-content}
+.tcell{min-height:30px;display:flex;align-items:center}
+.thead{
+  font-family:var(--serif);font-size:13px;color:var(--green);text-align:center;
+  padding:7px 6px;border-radius:4px;background:var(--paper-2);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:2px;line-height:1.35;
+}
+.thead .d2{font-size:10.5px;color:var(--ink-3);letter-spacing:.5px;font-family:var(--sans)}
+.tname{
+  font-family:var(--serif);font-size:14px;color:var(--ink);white-space:nowrap;
+  display:flex;align-items:center;gap:6px;padding-right:6px;
+}
+.tname i{font-style:normal;font-size:10.5px;padding:1px 5px;border-radius:2px;flex:none;font-family:var(--sans)}
+.tname i.keep{background:var(--green-soft);color:var(--green)}
+.tname i.add{background:#E7EFE3;color:#4B7A3E}
+.tname i.out{background:var(--ochre-soft);color:var(--ochre)}
+.tbar{
+  width:100%;border-radius:4px;padding:5px 4px;text-align:center;
+  font-family:var(--serif);font-size:13.5px;color:#F2EFE4;background:var(--green);
+  position:relative;
+}
+.tbar.new{box-shadow:inset 3px 0 0 #8FBF7A}
+.tbar .ar{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:10px;opacity:.85}
+.tgap{
+  width:100%;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px);
+}
+.tgap.stop{background:repeating-linear-gradient(90deg,var(--ochre-line) 0 4px,transparent 4px 8px)}
+.tlegend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-3);align-items:center}
+.tlegend span{display:flex;align-items:center;gap:5px}
+.tlegend em{font-style:normal;width:16px;height:10px;border-radius:2px;display:inline-block}
+
+/* ---------- week nav ---------- */
+.weeknav{display:flex;align-items:center;gap:12px}
+.weeknav .rng{font-family:var(--serif);font-size:14.5px;color:var(--ink-2);letter-spacing:1.5px;min-width:168px;text-align:center}
+
+/* ---------- week grid ---------- */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:5px;
+  min-height:206px;padding:13px 12px;cursor:pointer;position:relative;
+  transition:.18s ease;display:flex;flex-direction:column;gap:8px;
+}
+.day:hover{border-color:var(--green-2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.day.today{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.day.other{opacity:.5}
+.day-top{display:flex;align-items:baseline;justify-content:space-between}
+.day-num{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--green);line-height:1}
+.day.today .day-num{color:var(--ochre)}
+.day-wk{font-size:12px;color:var(--ink-3);letter-spacing:1.5px}
+.day-dots{display:flex;gap:5px;align-items:center;min-height:10px}
+.mini-lab{font-size:11px;color:#BCB3A3;letter-spacing:1px;flex:none;margin-right:2px}
+.mini-val{font-size:11px;color:var(--ink-3);flex:none;letter-spacing:.5px}
+.score-row{margin-top:auto;display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:transparent}
+.dot.on{background:var(--green-2);border-color:var(--green-2)}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{
+  font-size:12px;padding:2px 7px;border-radius:2px;
+  background:var(--green-soft);color:var(--green);letter-spacing:.5px;white-space:nowrap;
+}
+.tag.o{background:var(--ochre-soft);color:var(--ochre)}
+.day-note{font-size:12.5px;color:var(--ink-3);line-height:1.6;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.day-empty{margin-top:auto;font-size:12.5px;color:#BFB6A6;letter-spacing:1px}
+.score-bar{flex:1;display:flex;gap:2.5px;align-items:center}
+.score-bar i{flex:1;height:3.5px;border-radius:2px;background:var(--line-2)}
+.score-bar i.on{background:var(--green-2)}
+.score-bar i.warn{background:var(--ochre)}
+
+/* ---------- formulas ---------- */
+.fx-list{display:flex;flex-direction:column;gap:12px}
+.fx{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:5px;
+  padding:18px 22px;box-shadow:var(--shadow);position:relative;
+}
+.fx::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--green-2);border-radius:2px}
+.fx-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:9px}
+.fx-h .l{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fx-date{font-family:var(--serif);font-size:18px;color:var(--green);letter-spacing:1.5px;font-weight:600}
+.fx-doc{font-size:12.5px;color:var(--ink-3);letter-spacing:1px}
+.pill{font-size:11.5px;padding:2.5px 9px;border-radius:2px;background:var(--ochre-soft);color:var(--ochre);letter-spacing:.8px}
+.pill.g{background:var(--green-soft);color:var(--green)}
+.fx-dx{font-family:var(--serif);font-size:15px;color:var(--ink-2);margin-bottom:10px;letter-spacing:.8px}
+.herbs{display:flex;flex-wrap:wrap;gap:7px 13px;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.herb{font-family:var(--serif);font-size:15.5px;color:var(--ink);letter-spacing:.5px;white-space:nowrap}
+.herb b{color:var(--ochre);font-weight:600;font-size:14.5px;margin-left:2px}
+.herb em{font-style:normal;font-size:12px;color:var(--ink-3);margin-left:3px}
+.fx-note{font-size:13.5px;color:var(--ink-3);margin-top:9px;line-height:1.75}
+.fx-acts{display:flex;gap:4px;margin-top:10px}
+.fx-diff{margin-top:10px;font-size:13px;color:var(--ink-3);letter-spacing:.3px;line-height:1.85}
+.fx-diff span{color:var(--ochre)}
+.fx-diff .up{color:var(--seal)}
+.fx-diff .dn{color:var(--navy)}
+
+/* ---------- empty ---------- */
+.empty{
+  border:1px dashed var(--line);border-radius:5px;padding:36px;text-align:center;
+  color:var(--ink-3);font-family:var(--serif);letter-spacing:2px;font-size:15px;
+}
+
+/* ---------- modal ---------- */
+.mask{
+  position:fixed;inset:0;background:rgba(42,39,35,.42);backdrop-filter:blur(3px);
+  display:none;align-items:flex-start;justify-content:center;padding:44px 20px;z-index:60;overflow-y:auto;
+}
+.mask.show{display:flex}
+.modal.wide{max-width:780px}
+.modal{
+  background:var(--paper-2);border-radius:6px;width:100%;max-width:660px;
+  box-shadow:0 24px 64px -18px rgba(40,35,25,.42);border:1px solid var(--line);
+  animation:pop .2s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.modal-h{
+  padding:20px 26px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.modal-h h3{font-family:var(--serif);font-size:19px;letter-spacing:2.5px;color:var(--green);font-weight:600}
+.modal-b{padding:24px 28px}
+.modal-f{padding:16px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.draft-tip{
+  flex:1;text-align:center;font-size:12.5px;color:var(--green-2);letter-spacing:.5px;
+  opacity:0;transition:opacity .35s ease;
+}
+.draft-tip.on{opacity:1}
+.draft-tip.restored{color:var(--ochre)}
+.modal-b .restore-bar{
+  display:none;margin:-4px 0 18px;padding:9px 13px;border-radius:4px;
+  background:var(--ochre-soft);border:1px solid var(--ochre-line);
+  font-size:13px;color:var(--ochre);line-height:1.6;
+}
+.modal-b .restore-bar.show{display:block}
+.fld{margin-bottom:19px}
+.fld>label{display:block;font-size:12.5px;color:var(--ink-3);letter-spacing:2px;margin-bottom:8px}
+input[type=text],input[type=date],input[type=number],textarea,select{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:3px;
+  background:#fff;font-family:inherit;font-size:14.5px;color:var(--ink);
+}
+textarea{resize:vertical;min-height:72px;line-height:1.8}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--green-2);box-shadow:0 0 0 3px var(--green-soft)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-size:13.5px;padding:5.5px 12px;border-radius:3px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;letter-spacing:.5px;
+}
+.chip:hover{border-color:var(--green-2)}
+.chip.on{background:var(--green);color:#F4F0E6;border-color:var(--green)}
+.toggles{display:flex;gap:8px}
+.tg{
+  flex:1;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;
+  text-align:center;cursor:pointer;transition:.15s;
+}
+.tg:hover{border-color:var(--green-2)}
+.tg.on{background:var(--green-soft);border-color:var(--green-2)}
+.tg .t{font-family:var(--serif);font-size:15.5px;color:var(--ink-2);letter-spacing:2px}
+.tg.on .t{color:var(--green);font-weight:600}
+.tg .s{font-size:12px;color:var(--ink-3);margin-top:2px}
+.tg.on .s{color:var(--green-2)}
+.rng-wrap{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:var(--green);height:22px}
+.rng-val{font-family:var(--serif);font-size:15.5px;color:var(--green);min-width:70px;letter-spacing:1px}
+.herb-rows{display:flex;flex-direction:column;gap:7px}
+.hr{display:grid;grid-template-columns:26px minmax(110px,1fr) 244px 112px 24px;gap:8px;align-items:center}
+.hr input{padding:7.5px 9px;font-size:13.5px}
+.hr .idx{font-family:var(--serif);font-size:13px;color:var(--ink-3);text-align:right;user-select:none}
+.hr .x{color:var(--ink-3);font-size:17px;text-align:center;cursor:pointer;line-height:1}
+.hr .x:hover{color:var(--seal)}
+.hr select{padding:7.5px 6px;font-size:12.5px}
+.nm-wrap{position:relative}
+.ac{
+  position:absolute;top:calc(100% + 3px);left:0;right:0;z-index:30;display:none;
+  background:#fff;border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 10px 28px -10px rgba(50,42,30,.28);max-height:224px;overflow-y:auto;
+}
+.ac.show{display:block}
+.ac div{padding:7px 11px;font-family:var(--serif);font-size:14px;cursor:pointer;letter-spacing:.5px}
+.ac div.sel,.ac div:hover{background:var(--green-soft);color:var(--green)}
+.dose{display:flex;align-items:center;gap:5px}
+.dose .mode{
+  flex:none;width:36px;padding:5.5px 0;font-size:11.5px;letter-spacing:0;
+  border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink-3);
+}
+.dose .mode:hover{border-color:var(--green-2);color:var(--green)}
+.hr[data-mode=b] .dose .mode{background:var(--green-soft);color:var(--green);border-color:var(--green-2);font-weight:600}
+.dose input{text-align:center}
+.dose .q{width:44px}
+.dose .g{width:54px}
+.dose .mul,.dose .unit{font-size:12px;color:var(--ink-3);flex:none}
+.dose .tot{font-size:13px;color:var(--ochre);font-family:var(--serif);min-width:46px;white-space:nowrap}
+.hr[data-mode=g] .dose .q,.hr[data-mode=g] .dose .mul,.hr[data-mode=g] .dose .tot{display:none}
+.hr[data-mode=g] .dose .g{width:84px}
+.hsum{
+  margin-top:11px;padding:10px 14px;border-radius:4px;background:var(--green-soft);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13.5px;color:var(--green);letter-spacing:.5px;
+}
+.hsum b{font-family:var(--serif);font-size:17px;font-weight:600}
+.hsum .warn{color:var(--seal)}
+/* ---------- 粘贴识别 ---------- */
+.paste{
+  border:1px dashed var(--dash);border-radius:5px;padding:14px 16px;margin-bottom:20px;
+  background:linear-gradient(180deg,rgba(228,235,228,.5),rgba(228,235,228,.16));
+}
+.paste .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+.paste .ph .t{font-family:var(--serif);font-size:14.5px;color:var(--green);letter-spacing:1.5px;font-weight:600}
+.paste textarea{min-height:74px;font-size:13px;line-height:1.7;background:#fff}
+.paste .pf{display:flex;align-items:center;gap:9px;margin-top:9px}
+.paste .pres{flex:1;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.paste .pres b{color:var(--green);font-family:var(--serif);font-size:14px}
+.paste .pres .ok{color:var(--green)}
+.paste .pres .bad{color:var(--seal)}
+.paste .phint{font-size:12px;color:var(--ink-3);line-height:1.7;margin-top:8px}
+
+.lbl-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.lbl-row label{margin-bottom:0!important}
+.hint{font-size:12.5px;color:var(--ink-3);margin-top:7px;line-height:1.7}
+
+/* ---------- summary ---------- */
+.sum{max-width:820px}
+.sum-body{padding:30px 34px;font-family:var(--serif);color:var(--ink)}
+.sum-title{text-align:center;margin-bottom:6px}
+.sum-title h4{font-size:23px;letter-spacing:6px;font-weight:600;color:var(--green)}
+.sum-title p{font-size:12.5px;color:var(--ink-3);letter-spacing:2px;font-family:var(--sans);margin-top:5px}
+.sum-rule{height:1px;background:var(--line);margin:18px 0}
+.sum h5{font-size:14.5px;letter-spacing:3px;color:var(--ochre);margin:22px 0 10px}
+.sum table{width:100%;border-collapse:collapse;font-size:13.5px;font-family:var(--sans)}
+.sum th{text-align:left;font-weight:500;color:var(--ink-3);font-size:12px;letter-spacing:1.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.sum td{padding:7px 8px;border-bottom:1px solid var(--line-2);color:var(--ink-2);vertical-align:top}
+.sum td.d{font-family:var(--serif);color:var(--green);white-space:nowrap}
+.sum .kv{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;font-family:var(--sans);color:var(--ink-2)}
+.sum .kv b{color:var(--green);font-weight:600}
+.sum .foot{margin-top:24px;padding-top:13px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-3);font-family:var(--sans);line-height:1.85;letter-spacing:.3px}
+
+/* ---------- banner ---------- */
+.banner{
+  display:none;align-items:center;gap:14px;margin-top:20px;padding:13px 18px;
+  background:var(--ochre-soft);border:1px solid var(--ochre-line);border-radius:5px;
+  font-size:13.5px;color:var(--ochre);line-height:1.7;
+}
+.banner.show{display:flex}
+.banner .txt{flex:1}
+.banner button{white-space:nowrap}
+
+.disclaimer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--ink-3);line-height:2;letter-spacing:.3px}
+.disclaimer .tools{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.disclaimer b{color:var(--ink-2);font-weight:600}
+
+@media print{
+  @page{margin:14mm 12mm}
+  html,body{height:auto!important;background:#fff!important}
+  body{zoom:1!important}
+  .wrap,.banner{display:none!important}
+  /* 只打印摘要弹窗；其余两个隐藏弹窗若渲染会产生空白页 */
+  .mask{display:none!important}
+  #mask-sum.show{
+    display:block!important;position:static!important;inset:auto!important;
+    background:none!important;backdrop-filter:none!important;padding:0!important;
+    overflow:visible!important;height:auto!important;z-index:auto!important;
+  }
+  #mask-sum.show .modal{
+    box-shadow:none!important;border:none!important;border-radius:0!important;
+    max-width:100%!important;width:100%!important;background:#fff!important;animation:none!important;
+  }
+  .modal-h,.modal-f,.print-tip{display:none!important}
+  .sum-body{padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sum-title h4{font-size:21px!important}
+  .sum h5{page-break-after:avoid;break-after:avoid;margin-top:15px!important}
+  .sum .kv{gap:20px!important;font-size:12.5px!important}
+  .sum table{table-layout:fixed;width:100%;font-size:11.5px!important;page-break-inside:auto}
+  .sum thead{display:table-header-group}
+  .sum tr{page-break-inside:avoid;break-inside:avoid}
+  .sum th{white-space:nowrap;font-size:10.5px!important;padding:4px 5px!important}
+  .sum td{padding:4.5px 5px!important;word-break:break-word;line-height:1.55}
+  .sum th:nth-child(1),.sum td:nth-child(1){width:8%}
+  .sum th:nth-child(2),.sum td:nth-child(2){width:29%}
+  .sum th:nth-child(3),.sum td:nth-child(3){width:8%}
+  .sum th:nth-child(4),.sum td:nth-child(4){width:8%}
+  .sum th:nth-child(5),.sum td:nth-child(5){width:21%}
+  .sum th:nth-child(6),.sum td:nth-child(6){width:26%}
+  .sum .foot{page-break-inside:avoid;break-inside:avoid}
+}
+@media (max-width:900px){
+  .wrap{padding:26px 16px 70px}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .term{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="seal">顺时</div>
+      <div>
+        <h1>顺时</h1>
+        <div class="sub">中医调理起居录</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn" id="zbtn" onclick="cycleZoom()" title="调整整页字号">字号 · 标准</button>
+      <button class="btn" onclick="openSummary()">复诊摘要</button>
+      <button class="btn" onclick="exportJSON()">导出数据</button>
+      <button class="btn" onclick="document.getElementById('imp').click()">导入</button>
+      <input type="file" id="imp" accept=".json" style="display:none" onchange="importJSON(this)">
+    </div>
+  </header>
+
+  <div class="banner" id="banner">
+    <span class="txt" id="banner-txt"></span>
+    <button class="btn sm" onclick="exportJSON()">立即备份</button>
+    <button class="btn sm ghost" onclick="snoozeBackup()">稍后</button>
+  </div>
+
+  <div class="term" id="term"></div>
+  <div class="daily" id="daily"></div>
+
+  <section id="coursesec">
+    <div class="sec-head">
+      <h2>本期疗程</h2>
+      <div class="rule"></div>
+      <div class="meta" id="coursemeta"></div>
+    </div>
+    <div id="coursewrap"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>起居录</h2>
+      <div class="rule"></div>
+      <div class="weeknav">
+        <button class="btn sm" onclick="shiftWeek(-1)">上一周</button>
+        <span class="rng" id="wkrange"></span>
+        <button class="btn sm" onclick="shiftWeek(1)">下一周</button>
+        <button class="btn sm ghost" onclick="shiftWeek(0,true)">回到本周</button>
+      </div>
+    </div>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>问诊与方</h2>
+      <div class="rule"></div>
+      <button class="btn solid" onclick="openFx()">＋ 记一次问诊</button>
+    </div>
+    <div class="fx-list" id="fxlist"></div>
+  </section>
+
+  <section id="treesec">
+    <div class="sec-head">
+      <h2>方药流转</h2>
+      <div class="rule"></div>
+      <div class="meta">哪味一直在 · 哪味中途加 · 哪味停了</div>
+    </div>
+    <div class="tree" id="treewrap"></div>
+  </section>
+
+  <div class="disclaimer">
+    <b>说明 ·</b> 本页面是一个个人记录工具，不提供诊断、不生成处方、不替代医师判断。所有内容仅供整理自己的就诊与用药情况，就医决策请以执业医师意见为准。<br>
+    <b>数据 ·</b> 全部记录只保存在你自己浏览器的本地存储里，不会上传到任何服务器，开发者也看不到。刷新页面、关闭浏览器、重启电脑都不会丢失；但<b>清理浏览器数据、使用无痕窗口、或换一个浏览器 / 设备</b>会导致读不到，请定期「导出数据」备份。<br>
+    <b>节气 ·</b> 节气日期为常用近似值（误差可能±1天），养生提示为传统起居饮食参考，非医疗建议。
+    <div class="tools">
+      <button class="btn sm ghost" onclick="exportDiag()">导出问题报告</button>
+      <span style="font-size:12px;line-height:2.4">遇到 bug 时点这里，会生成一份只含错误日志和统计数字（不含你的症状与备注内容）的文件，可以发给开发者排查。</span>
+    </div>
+  </div>
+</div>
+
+<!-- 日记 modal -->
+<div class="mask" id="mask-day">
+  <div class="modal">
+    <div class="modal-h">
+      <h3 id="d-title">记录</h3>
+      <button class="btn ghost" onclick="tryClose('day')">关闭</button>
+    </div>
+    <div class="modal-b">
+      <div class="restore-bar" id="d-restore">已恢复上次没保存完的内容 · 继续填就行</div>
+      <div class="fld">
+        <label>今日症状（可多选）</label>
+        <div class="chips" id="d-sym"></div>
+        <input type="text" id="d-symx" placeholder="其他症状，用顿号或逗号分隔" style="margin-top:8px">
+      </div>
+      <div class="fld">
+        <label>整体状态</label>
+        <div class="rng-wrap">
+          <input type="range" id="d-score" min="1" max="5" value="3" oninput="scoreLabel()">
+          <span class="rng-val" id="d-scorelab">尚可</span>
+        </div>
+      </div>
+      <div class="fld">
+        <label>服药打卡（代煎药包）</label>
+        <div class="toggles" id="d-med"></div>
+        <div class="hint" id="d-medhint"></div>
+      </div>
+      <div class="row3">
+        <div class="fld">
+          <label>睡眠时长</label>
+          <input type="text" id="d-sleep" placeholder="如 6.5 小时">
+        </div>
+        <div class="fld">
+          <label>入睡 / 夜醒</label>
+          <input type="text" id="d-sleepq" placeholder="如 难入睡、醒2次">
+        </div>
+        <div class="fld">
+          <label>二便</label>
+          <input type="text" id="d-stool" placeholder="如 便溏、日1次">
+        </div>
+      </div>
+      <div class="row">
+        <div class="fld">
+          <label>饮食 / 忌口情况</label>
+          <input type="text" id="d-diet" placeholder="如 吃了生冷">
+        </div>
+        <div class="fld">
+          <label>舌象 / 其他</label>
+          <input type="text" id="d-tongue" placeholder="如 舌淡苔白腻">
+        </div>
+      </div>
+      <div class="fld">
+        <label>备注</label>
+        <textarea id="d-note" placeholder="今天的情况、情绪、天气、有没有加班……复诊时这些都会帮到大夫"></textarea>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" onclick="delDay()">删除本日记录</button>
+      <span class="draft-tip" id="d-tip"></span>
+      <button class="btn solid" onclick="saveDay()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 药方 modal -->
+<div class="mask" id="mask-fx">
+  <div class="modal wide">
+    <div class="modal-h">
+      <h3 id="f-title">记一次问诊</h3>
+      <button class="btn ghost" onclick="tryClose('fx')">关闭</button>
+    </div>
+    <div class="modal-b">
+      <div class="restore-bar" id="f-restore">已恢复上次没保存完的方子 · 继续填就行</div>
+
+      <div class="paste">
+        <div class="ph">
+          <span class="t">粘贴识别结果</span>
+          <span style="font-size:12px;color:var(--ink-3)">用任意 App 拍照识别处方后，把文字整段粘进来</span>
+        </div>
+        <textarea id="f-paste" placeholder="例如：&#10;(甲)降香(后下)  2  3g/袋&#10;(溯源)麦冬  1  9g/袋&#10;(溯源)柏子仁  2  6g/袋&#10;…&#10;&#10;或者：黄芪30g 当归9g 桂枝6g(后下)"></textarea>
+        <div class="pf">
+          <button class="btn sm solid" onclick="parsePaste()">自动识别并填入</button>
+          <button class="btn sm ghost" onclick="document.getElementById('f-paste').value='';document.getElementById('f-pres').innerHTML=''">清空</button>
+          <span class="pres" id="f-pres"></span>
+        </div>
+        <div class="phint">乱一点没关系，识别不需要百分百准确 —— 填完请对照原单核一遍，下面的<b>合计克数</b>就是用来核对的。</div>
+      </div>
+
+      <div class="row3">
+        <div class="fld"><label>就诊日期</label><input type="date" id="f-date"></div>
+        <div class="fld"><label>医师 / 医馆</label><input type="text" id="f-doc" placeholder="如 王大夫"></div>
+        <div class="fld">
+          <label>类型</label>
+          <select id="f-type"><option>初诊</option><option>复诊</option></select>
+        </div>
+      </div>
+      <div class="fld">
+        <label>大夫的说法（辨证 / 主诉）</label>
+        <input type="text" id="f-dx" placeholder="如 脾虚湿盛、肝郁化火">
+      </div>
+      <div class="fld">
+        <div class="lbl-row">
+          <label>方药</label>
+          <button class="btn sm ghost" id="f-reuse" onclick="reuseLast()">沿用上次方子</button>
+        </div>
+        <div class="herb-rows" id="f-herbs"></div>
+        <button class="btn sm ghost" style="margin-top:8px" onclick="addHerbRow();renumber()">＋ 添加一味</button>
+        <div class="hsum" id="f-hsum"></div>
+        <div class="hint">
+          剂量栏左边的小按钮可以逐行切换：<b>克</b> = 直接填总克数；<b>袋</b> = 填「几袋 × 每袋几克」，自动算出总量。<br>
+          正规医院的配药清单是按袋开的（如 煅磁石 2 × 15g），用「袋」模式；私人医馆多直接写总量，用「克」模式。<br>
+          录完把下面的<b>合计</b>和单子上的「单贴重量」一对，就知道有没有录错。
+        </div>
+      </div>
+      <div class="fld">
+        <label>剂数 / 服法</label>
+        <input type="text" id="f-dose" placeholder="如 14剂，常规水煎，分早晚两次温服" oninput="doseHint()">
+        <div class="hint" id="f-dosehint"></div>
+      </div>
+      <div class="fld">
+        <label>忌口</label>
+        <div class="chips" id="f-avoidchips" style="margin-bottom:8px"></div>
+        <input type="text" id="f-avoid" placeholder="点上面的常用项，或直接在这里自己写，用顿号分隔">
+        <div class="hint">上面是常用忌口，点一下加进去、再点一下去掉；也可以完全手写，两种混着用都行。</div>
+      </div>
+      <div class="fld">
+        <label>备注 / 大夫叮嘱</label>
+        <textarea id="f-note" placeholder="改了哪味药、为什么改、下次什么时候复诊……"></textarea>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" onclick="delFx()">删除</button>
+      <span class="draft-tip" id="f-tip"></span>
+      <button class="btn solid" onclick="saveFx()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 摘要 modal -->
+<div class="mask" id="mask-sum" onclick="if(event.target===this)closeMask('mask-sum')">
+  <div class="modal sum">
+    <div class="modal-h">
+      <h3>复诊摘要</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="print-tip" style="font-size:12px;color:var(--ink-3);max-width:230px;line-height:1.5">
+          打印窗口里把「页眉和页脚」取消勾选，导出的 PDF 会更干净
+        </span>
+        <button class="btn" onclick="window.print()">打印 / 存为 PDF</button>
+        <button class="btn ghost" onclick="closeMask('mask-sum')">关闭</button>
+      </div>
+    </div>
+    <div class="sum-body" id="sumbody"></div>
+  </div>
+</div>
+
+<script>
+/* ============ 数据 ============ */
+const KEY='shunshi_v1';
+let DB={days:{},fx:[]};
+try{const r=localStorage.getItem(KEY);if(r)DB=JSON.parse(r);}catch(e){}
+if(!DB.days)DB.days={};if(!DB.fx)DB.fx=[];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+
+const SYMS=['乏力','失眠','多梦','易醒','头晕','头痛','口干','口苦','食欲差','腹胀','便溏','便秘','怕冷','怕热','汗多','心悸','胸闷','咳嗽','咽干','腰酸','关节痛','情绪低落','烦躁','眼干'];
+const MEDS=[['morning','早','饭后'],['noon','中','饭后'],['evening','晚','睡前']];
+const SCORE=['','很差','偏差','尚可','不错','很好'];
+const WK=['日','一','二','三','四','五','六'];
+
+/* ============ 五色 · 五行节气配色 ============ */
+const SEASONS=[
+ {k:'spring',nm:'春',wx:'木',zang:'肝',se:'青',from:204,to:505,
+  c:{green:'#2A5750',g2:'#4A7168',gs:'#E2EBE6',oc:'#A65A38',os:'#F1E5DC',
+     paper:'#F4F2E6',paper2:'#FCFBF4',ga:'#2E6055',gb:'#254C45'}},
+ {k:'summer',nm:'夏',wx:'火',zang:'心',se:'赤',from:505,to:707,
+  c:{green:'#7E3A34',g2:'#9C554C',gs:'#F3E3DF',oc:'#9A6B24',os:'#F2E6D6',
+     paper:'#F8F1E8',paper2:'#FEFAF4',ga:'#8A423A',gb:'#6E322C'}},
+ {k:'late',nm:'长夏',wx:'土',zang:'脾',se:'黄',from:707,to:807,
+  c:{green:'#7A5B23',g2:'#9A7C3E',gs:'#EDE7D3',oc:'#A6503A',os:'#F2E3DC',
+     paper:'#F7F2E4',paper2:'#FDFBF2',ga:'#87642A',gb:'#6B4E1D'}},
+ {k:'autumn',nm:'秋',wx:'金',zang:'肺',se:'白',from:807,to:1107,
+  c:{green:'#4B5560',g2:'#6B7480',gs:'#E4E8EC',oc:'#96473C',os:'#F0E3DE',
+     paper:'#F5F4F0',paper2:'#FCFCFA',ga:'#525E6A',gb:'#414B55'}},
+ {k:'winter',nm:'冬',wx:'水',zang:'肾',se:'玄',from:1107,to:204,
+  c:{green:'#26313C',g2:'#46525E',gs:'#E1E5E9',oc:'#A34A3E',os:'#F1E2DE',
+     paper:'#F3F2EE',paper2:'#FBFAF7',ga:'#2C3946',gb:'#1E2833'}}
+];
+function seasonOf(d){
+  const md=(d.getMonth()+1)*100+d.getDate();
+  return SEASONS.find(s=>s.from<s.to?(md>=s.from&&md<s.to):(md>=s.from||md<s.to));
+}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function applySeason(){
+  const s=seasonOf(today),c=s.c,R=document.documentElement.style;
+  const [r,g,b]=rgb(c.green),[or_,og,ob]=rgb(c.oc);
+  R.setProperty('--green',c.green);   R.setProperty('--green-2',c.g2);
+  R.setProperty('--green-soft',c.gs); R.setProperty('--ochre',c.oc);
+  R.setProperty('--ochre-soft',c.os); R.setProperty('--paper',c.paper);
+  R.setProperty('--paper-2',c.paper2);R.setProperty('--grad-a',c.ga);
+  R.setProperty('--grad-b',c.gb);
+  R.setProperty('--line',`rgba(${r},${g},${b},.16)`);
+  R.setProperty('--line-2',`rgba(${r},${g},${b},.08)`);
+  R.setProperty('--dash',`rgba(${r},${g},${b},.32)`);
+  R.setProperty('--ochre-line',`rgba(${or_},${og},${ob},.26)`);
+  return s;
+}
+
+/* ============ 节气 ============ */
+const TERMS=[
+ ['小寒','1-5'],['大寒','1-20'],['立春','2-4'],['雨水','2-18'],['惊蛰','3-5'],['春分','3-20'],
+ ['清明','4-5'],['谷雨','4-20'],['立夏','5-5'],['小满','5-21'],['芒种','6-5'],['夏至','6-21'],
+ ['小暑','7-7'],['大暑','7-23'],['立秋','8-7'],['处暑','8-23'],['白露','9-7'],['秋分','9-23'],
+ ['寒露','10-8'],['霜降','10-23'],['立冬','11-7'],['小雪','11-22'],['大雪','12-7'],['冬至','12-21']
+];
+const TIPS={
+ '立春':'阳气始生，宜早睡早起、舒展形体。饮食少酸增甘，先护脾胃再谈进补。',
+ '雨水':'湿气渐重，慎防寒湿入体。可适量山药、薏米，少食生冷瓜果。',
+ '惊蛰':'肝气升发，人易急躁。宜疏肝理气、少动怒，早睡以养血。',
+ '春分':'昼夜均而寒暑平，养生也取一个「平」字。忌大补大泻，衣着宜可加可减。',
+ '清明':'气温反复，注意「春捂」不要脱得太早。踏青舒气，少食发物。',
+ '谷雨':'湿邪当令，脾胃最易被困。宜健脾祛湿，少食肥甘厚味。',
+ '立夏':'心气渐旺，宜养心安神。夜卧早起，午间小憩片刻胜过熬夜补觉。',
+ '小满':'湿热渐盛，皮肤易起疹。饮食清淡，少辛辣与酒。',
+ '芒种':'汗出较多需补津液，但勿贪凉饮冷，护住中焦阳气。',
+ '夏至':'阳气至盛而一阴始生。忌过食冰饮，宜静心、避烈日、勿过汗。',
+ '小暑':'暑湿交蒸，人易倦怠乏力。宜清补，绿豆、冬瓜、薏米皆可。',
+ '大暑':'一年最热，既防中暑也防「阴暑」。空调不宜直吹，作息切勿颠倒。',
+ '立秋':'暑气未尽而燥气初生。宜润燥、减辛辣，早卧早起以敛神气。',
+ '处暑':'昼夜温差拉大，注意随手添衣。养肺润燥，梨、百合、银耳可用。',
+ '白露':'露凝而寒，脚踝与腹部不要外露。饮食转向滋阴润肺。',
+ '秋分':'阴阳再度相平，收敛神气，早卧早起，情绪宜和缓不宜大悲。',
+ '寒露':'寒气渐重，足部保暖为第一要务，可温水泡脚。',
+ '霜降':'秋末是进补前的调理期。先把脾胃调顺，再谈冬补。',
+ '立冬':'阳气潜藏，宜早卧晚起、必待日光。饮食温补而不宜燥热。',
+ '小雪':'天地闭藏，人易情绪低落。多晒太阳、疏解肝气，比吃什么都重要。',
+ '大雪':'保暖护阳，尤重头颈与腰背。可用羊肉、生姜等温性食材。',
+ '冬至':'一阳来复，为进补佳期，但须先辨体质，切勿盲目大补。',
+ '小寒':'寒邪最盛，避风寒。起居宜静，少扰动初生之阳气。',
+ '大寒':'冬末待春，饮食由温补渐转清淡，为来春升发做准备。'
+};
+function termOf(d){
+  const y=d.getFullYear();
+  const list=[];
+  for(const yy of [y-1,y,y+1]) for(const[n,md] of TERMS){
+    const[m,dd]=md.split('-').map(Number);
+    list.push({n,t:new Date(yy,m-1,dd)});
+  }
+  list.sort((a,b)=>a.t-b.t);
+  let cur=list[0],nxt=list[1];
+  for(let i=0;i<list.length-1;i++){ if(list[i].t<=d && d<list[i+1].t){cur=list[i];nxt=list[i+1];break;} }
+  return{cur,nxt};
+}
+
+/* ============ 工具 ============ */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseK=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const dayStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+let today=dayStart(new Date());
+let anchor=new Date(today);
+
+function weekStart(d){const s=new Date(d);s.setDate(s.getDate()-s.getDay());s.setHours(0,0,0,0);return s}
+function shiftWeek(n,reset){ if(reset)anchor=new Date(today); else anchor.setDate(anchor.getDate()+n*7); render(); }
+
+/* ============ 渲染 ============ */
+function renderTerm(){
+  const{cur,nxt}=termOf(today);
+  const s=applySeason();
+  const dl=Math.ceil((nxt.t-today)/864e5);
+  document.getElementById('term').innerHTML=`
+    <div class="term-l">
+      <div class="nm">${cur.n}</div>
+      <div class="dt">${cur.t.getMonth()+1}月${cur.t.getDate()}日 起</div>
+    </div>
+    <div class="term-r">
+      <div class="tip">${TIPS[cur.n]||''}</div>
+      <div class="nxt">${s.nm}·${s.wx} · 色尚${s.se} · 养${s.zang} ｜ 距「${nxt.n}」还有 ${dl} 天 ｜ ${today.getFullYear()}年${today.getMonth()+1}月${today.getDate()}日 星期${WK[today.getDay()]}</div>
+    </div>`;
+}
+
+/* ============ 服法 → 早/中/晚 ============ */
+function parseSlots(txt){
+  const s=String(txt||'').replace(/\s/g,'');
+  if(!s)return null;
+  if(/早中晚|早、中、晚|分三次|三次温服|日三服|一日三次|每日三次/.test(s))return['morning','noon','evening'];
+  if(/早晚|早、晚|分两次|两次温服|二次温服|日二服|一日两次|每日两次|一日二次/.test(s))return['morning','evening'];
+  if(/睡前|临睡|晚上服|夜服/.test(s))return['evening'];
+  if(/一日一次|每日一次|日一服|顿服|一次温服|晨服|早晨服/.test(s))return['morning'];
+  return null;
+}
+function fxForDay(k){
+  return DB.fx.filter(f=>f.date&&f.date<=k).sort((a,b)=>b.date.localeCompare(a.date))[0]||null;
+}
+function slotsFor(k){
+  const f=fxForDay(k);
+  return (f&&parseSlots(f.dose))||['morning','noon','evening'];
+}
+
+/* ============ 疗程 ============ */
+/* 全部由已有数据推导：开方日期 + 剂数 + 服法，不需要用户多填一个字 */
+function courseOf(f){
+  if(!f||!f.date)return null;
+  const s=String(f.dose||'');
+  const ji=s.match(/(\d+)\s*剂(?![数量])/);
+  if(!ji)return null;
+  const n=+ji[1];if(!(n>0&&n<=200))return null;
+  let per=1,m2;
+  if(/隔[日天]/.test(s))per=2;
+  else if(m2=s.match(/(\d+)\s*[日天]\s*(?:服)?\s*[1一]\s*剂/))per=+m2[1]||1;
+  const days=n*per;
+  const start=parseK(f.date),end=new Date(start);
+  end.setDate(end.getDate()+days-1);
+  return{f,n,per,days,start,end,startK:f.date,endK:key(end)};
+}
+function currentCourse(){
+  const list=[...DB.fx].filter(f=>f.date).sort((a,b)=>b.date.localeCompare(a.date));
+  for(const f of list){const c=courseOf(f);if(c&&c.startK<=key(today))return c}
+  return null;
+}
+function courseStats(c){
+  let recDays=0,medDone=0,medTot=0,scores=[],symDays=0;
+  const stop=c.end<today?c.end:today;
+  for(let d=new Date(c.start);d<=stop;d.setDate(d.getDate()+1)){
+    const k=key(d),r=DB.days[k];
+    const sl=slotsFor(k);
+    MEDS.filter(m=>sl.includes(m[0])).forEach(m=>{medTot++;if(r&&r.med&&r.med[m[0]])medDone++});
+    if(!r)continue;
+    recDays++;
+    if(r.score)scores.push(r.score);
+    if((r.syms||[]).length||r.symx)symDays++;
+  }
+  const elapsed=Math.round((stop-c.start)/864e5)+1;
+  return{recDays,medDone,medTot,symDays,elapsed,
+    adher:medTot?Math.round(medDone/medTot*100):0,
+    avg:scores.length?(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1):null};
+}
+function renderCourse(){
+  const el=document.getElementById('coursewrap'),mt=document.getElementById('coursemeta');
+  const c=currentCourse();
+  if(!c){
+    mt.textContent='';
+    const has=DB.fx.length>0;
+    el.innerHTML=`<div class="empty">${has
+      ? '方子里还没写剂数 —— 在问诊记录的「剂数 / 服法」里填上「14剂」这类字样，疗程会自动生成'
+      : '记下第一张方子后，这里会自动算出疗程、剩余天数和复诊倒计时'}</div>`;
+    return;
+  }
+  const s=courseStats(c);
+  const left=Math.round((c.end-today)/864e5)+1;   // 含今天
+  const done=left<=0;
+  const dayNo=Math.min(Math.max(s.elapsed,1),c.days);
+  const pct=Math.min(100,Math.round(dayNo/c.days*100));
+  const fx=c.f,ds=parseK(c.startK),de=c.end;
+  const fmt=d=>`${d.getMonth()+1}月${d.getDate()}日`;
+  mt.textContent=`${fx.date} 起 · ${fx.doc||'未填医馆'}`;
+
+  const bigLab=done?'疗程已结束':'药还够';
+  const bigN=done?Math.abs(left)+1:left;
+  const bigU=done?'天前吃完':'天';
+  const warn=!done&&left<=3;
+
+  let alert='';
+  if(done)alert=`<div class="calert">这一疗程已经吃完 ${Math.abs(left)+1} 天了。复诊拿到新方后，点「记一次问诊」录进来，或用「沿用上次方子」改几味就行 —— 新疗程会自动接上。</div>`;
+  else if(left<=3)alert=`<div class="calert">药只剩 ${left} 天了，该预约复诊 / 配药了。出发前记得点右上角「复诊摘要」生成那一页纸。</div>`;
+  else if(s.recDays===0)alert=`<div class="calert g">疗程已经开始，还没记过一天。点下面日历里的今天，20 秒就能记完。</div>`;
+
+  el.innerHTML=`
+  <div class="course">
+    <div class="crow">
+      <div class="cbig${warn?' warn':''}">
+        <span class="lab">${bigLab}</span>
+        <span class="v"><span class="n">${bigN}</span><span class="u">${bigU}</span></span>
+      </div>
+      <div class="cstats">
+        <div><b>${dayNo} / ${c.days}</b><span>第几天</span></div>
+        <div><b>${s.adher}%</b><span>服药打卡</span></div>
+        <div><b>${s.recDays}</b><span>已记录天数</span></div>
+        <div><b>${s.avg||'—'}</b><span>平均状态</span></div>
+      </div>
+    </div>
+    <div class="cbar"><i style="width:${pct}%"></i></div>
+    <div class="cmeta">
+      <span>${fmt(ds)} 起</span>
+      <span>${c.n} 剂${c.per>1?` · ${c.per}日1剂`:''}${fx.dose?` · ${esc(fx.dose.replace(/^\d+剂[，,]?/,''))}`:''}</span>
+      <span>${fmt(de)} 吃完</span>
+    </div>
+    ${alert}
+    ${DB.fx.length>1?`<div class="cpast">往期共 ${DB.fx.length-1} 个疗程 · 药味变化见下方「方药流转」</div>`:''}
+  </div>`;
+}
+
+/* ============ 每日日签 ============ */
+const NEIJING=[
+['法于阴阳，和于术数，食饮有节，起居有常，不妄作劳。','素问·上古天真论'],
+['恬淡虚无，真气从之；精神内守，病安从来。','素问·上古天真论'],
+['形与神俱，而尽终其天年。','素问·上古天真论'],
+['是故圣人不治已病治未病，不治已乱治未乱。','素问·四气调神大论'],
+['四时阴阳者，万物之根本也。','素问·四气调神大论'],
+['春三月，此谓发陈，天地俱生，万物以荣。','素问·四气调神大论'],
+['夏三月，此谓蕃秀，天地气交，万物华实。','素问·四气调神大论'],
+['秋三月，此谓容平，天气以急，地气以明。','素问·四气调神大论'],
+['冬三月，此谓闭藏，水冰地坼，无扰乎阳。','素问·四气调神大论'],
+['夜卧早起，广步于庭，被发缓形，以使志生。','素问·四气调神大论'],
+['早卧早起，与鸡俱兴，使志安宁，以缓秋刑。','素问·四气调神大论'],
+['早卧晚起，必待日光，使志若伏若匿。','素问·四气调神大论'],
+['阴平阳秘，精神乃治。','素问·生气通天论'],
+['阳气者，若天与日，失其所则折寿而不彰。','素问·生气通天论'],
+['正气存内，邪不可干。','素问·刺法论'],
+['邪之所凑，其气必虚。','素问·评热病论'],
+['治病必求于本。','素问·阴阳应象大论'],
+['阴阳者，天地之道也，万物之纲纪。','素问·阴阳应象大论'],
+['怒伤肝，喜伤心，思伤脾，忧伤肺，恐伤肾。','素问·阴阳应象大论'],
+['谨察阴阳所在而调之，以平为期。','素问·至真要大论'],
+['知其要者，一言而终；不知其要，流散无穷。','素问·至真要大论'],
+['气血正平，长有天命。','素问·至真要大论'],
+['五谷为养，五果为助，五畜为益，五菜为充。','素问·藏气法时论'],
+['饮食自倍，肠胃乃伤。','素问·痹论'],
+['胃不和则卧不安。','素问·逆调论'],
+['久视伤血，久卧伤气，久坐伤肉，久立伤骨，久行伤筋。','素问·宣明五气'],
+['百病生于气也。','素问·举痛论'],
+['劳则气耗，思则气结。','素问·举痛论'],
+['人以水谷为本，故人绝水谷则死。','素问·平人气象论'],
+['肝受血而能视，足受血而能步。','素问·五藏生成'],
+['心者，君主之官也，神明出焉。','素问·灵兰秘典论'],
+['脾胃者，仓廪之官，五味出焉。','素问·灵兰秘典论'],
+['肺者，相傅之官，治节出焉。','素问·灵兰秘典论'],
+['智者之养生也，必顺四时而适寒暑。','灵枢·本神'],
+['五脏六腑之精气，皆上注于目。','灵枢·大惑论']
+];
+function renderDaily(){
+  const n=Math.floor(parseK(key(today))/864e5);
+  const [q,src]=NEIJING[((n%NEIJING.length)+NEIJING.length)%NEIJING.length];
+  document.getElementById('daily').innerHTML=
+    `<span class="q">${q}</span><span class="src">《${src}》</span>`;
+}
+
+/* ============ 方药流转图 ============ */
+function renderTree(){
+  const el=document.getElementById('treewrap');
+  const list=[...DB.fx].sort((a,b)=>a.date.localeCompare(b.date));
+  if(list.length<2){
+    el.innerHTML='<div class="empty">记满两次问诊后，这里会自动画出每味药的进出流转</div>';return;
+  }
+  const N=list.length,order=[],mp=new Map();
+  list.forEach((f,i)=>(f.herbs||[]).filter(h=>h.n).forEach(h=>{
+    if(!mp.has(h.n)){mp.set(h.n,new Array(N).fill(null));order.push(h.n)}
+    mp.get(h.n)[i]=parseFloat(h.d)||0;
+  }));
+  const rows=order.map(n=>{
+    const a=mp.get(n),idx=a.map((v,i)=>v===null?-1:i).filter(i=>i>=0);
+    const first=idx[0],last=idx[idx.length-1];
+    return{n,a,first,last,keep:idx.length===N,stopped:last<N-1,added:first>0};
+  }).sort((x,y)=>(y.keep-x.keep)||(x.first-y.first)||(y.last-x.last)||x.n.localeCompare(y.n));
+
+  const cols=`160px repeat(${N},minmax(74px,1fr))`;
+  let h=`<div class="tgrid" style="grid-template-columns:${cols}">`;
+  h+=`<div class="tcell"></div>`;
+  list.forEach(f=>{
+    const d=parseK(f.date);
+    h+=`<div class="thead"><span>${d.getMonth()+1}/${d.getDate()}</span>
+        <span class="d2">${f.type||'复诊'}</span></div>`;
+  });
+  rows.forEach(r=>{
+    const tag=r.keep?'<i class="keep">全程</i>':(r.stopped?'<i class="out">已停</i>':(r.added?'<i class="add">中途加</i>':''));
+    h+=`<div class="tcell tname">${esc(r.n)}${tag}</div>`;
+    const mx=Math.max(...r.a.filter(v=>v!==null),1);
+    r.a.forEach((v,i)=>{
+      if(v===null){
+        const stop=i>0&&r.a[i-1]!==null;
+        h+=`<div class="tcell"><span class="tgap${stop?' stop':''}" title="${stop?'这次起停用':'未使用'}"></span></div>`;
+      }else{
+        const prev=i>0?r.a[i-1]:null;
+        const isNew=i>0&&prev===null;
+        let ar='';
+        if(prev!==null&&v>prev)ar='<span class="ar">▲</span>';
+        else if(prev!==null&&v<prev)ar='<span class="ar">▼</span>';
+        const op=(0.42+0.58*(v/mx)).toFixed(2);
+        const tip=isNew?'本次新加':(prev===null?'':(v>prev?`由 ${prev}g 加到 ${v}g`:(v<prev?`由 ${prev}g 减到 ${v}g`:'剂量未变')));
+        h+=`<div class="tcell"><span class="tbar${isNew?' new':''}" style="opacity:${op}"${tip?` title="${tip}"`:''}>${v||''}${ar}</span></div>`;
+      }
+    });
+  });
+  h+='</div>';
+  h+=`<div class="tlegend">
+    <span><em style="background:var(--green)"></em>色越深剂量越大</span>
+    <span><em style="background:var(--green);box-shadow:inset 3px 0 0 #8FBF7A"></em>本次新加</span>
+    <span>▲ 加量　▼ 减量</span>
+    <span><em class="tgap" style="height:3px"></em>未使用</span>
+    <span><em class="tgap stop" style="height:3px"></em>此后停用</span>
+  </div>`;
+  el.innerHTML=h;
+}
+
+function renderWeek(){
+  const s=weekStart(anchor),el=document.getElementById('week');
+  const e=new Date(s);e.setDate(e.getDate()+6);
+  document.getElementById('wkrange').textContent=
+    `${s.getMonth()+1}月${s.getDate()}日 — ${e.getMonth()+1}月${e.getDate()}日`;
+  let h='';
+  for(let i=0;i<7;i++){
+    const d=new Date(s);d.setDate(d.getDate()+i);
+    const k=key(d),r=DB.days[k],isT=k===key(today);
+    const cls=['day',isT?'today':'',d.getMonth()!==anchor.getMonth()&&!isT?'other':''].join(' ');
+    let body='';
+    if(r){
+      const syms=(r.syms||[]).concat(r.symx?r.symx.split(/[、,，]/).filter(Boolean):[]);
+      const tags=syms.slice(0,4).map(t=>`<span class="tag">${t}</span>`).join('')
+        +(syms.length>4?`<span class="tag o">+${syms.length-4}</span>`:'');
+      const sl=slotsFor(k);
+      const dots=MEDS.filter(m=>sl.includes(m[0])).map(m=>
+        `<span class="dot ${r.med&&r.med[m[0]]?'on':''}" title="${m[1]}服药"></span>`).join('');
+      const sc=r.score||3;
+      const bars=[1,2,3,4,5].map(n=>`<i class="${n<=sc?(sc<=2?'warn on':'on'):''}"></i>`).join('');
+      body=`<div class="day-dots" title="服药打卡：早 / 中 / 晚"><span class="mini-lab">服药</span>${dots}</div>
+            <div class="tags">${tags||'<span class="tag" style="background:transparent;color:#BFB6A6">无症状</span>'}</div>
+            ${r.note?`<div class="day-note">${esc(r.note)}</div>`:''}
+            <div class="score-row" title="整体状态：${SCORE[sc]} （${sc}/5）">
+              <span class="mini-lab">状态</span>
+              <span class="score-bar">${bars}</span>
+              <span class="mini-val">${SCORE[sc]}</span>
+            </div>`;
+    }else{
+      body=`<div class="day-empty">＋ 记录</div>`;
+    }
+    h+=`<div class="${cls}" onclick="openDay('${k}')">
+          <div class="day-top"><span class="day-num">${d.getDate()}</span><span class="day-wk">周${WK[d.getDay()]}</span></div>
+          ${body}
+        </div>`;
+  }
+  el.innerHTML=h;
+}
+
+function renderFx(){
+  const el=document.getElementById('fxlist');
+  if(!DB.fx.length){el.innerHTML='<div class="empty">还没有记录过方子 · 点右上角「记一次问诊」开始</div>';return}
+  const list=[...DB.fx].sort((a,b)=>b.date.localeCompare(a.date));
+  el.innerHTML=list.map((f,i)=>{
+    const prev=list[i+1];
+    const kept=(f.herbs||[]).filter(h=>h.n);
+    const herbs=kept.map(h=>
+      `<span class="herb"${h.m==='b'&&h.q?` title="${esc(h.q)} 袋 × ${esc(h.s)}g"`:''}>${esc(h.n)}<b>${esc(h.d||'')}</b>${h.x?`<em>${esc(h.x)}</em>`:''}</span>`).join('');
+    const tot=kept.reduce((a,h)=>a+(parseFloat(h.d)||0),0);
+    let diff='';
+    if(prev){
+      const pm=new Map((prev.herbs||[]).filter(h=>h.n).map(h=>[h.n,h.d||'']));
+      const cm=new Map((f.herbs||[]).filter(h=>h.n).map(h=>[h.n,h.d||'']));
+      const add=[...cm.keys()].filter(n=>!pm.has(n));
+      const rm=[...pm.keys()].filter(n=>!cm.has(n));
+      const ch=[...cm.keys()].filter(n=>pm.has(n)&&pm.get(n)!==cm.get(n))
+        .map(n=>`${n} ${pm.get(n)}→<span class="up">${cm.get(n)}</span>`);
+      const parts=[];
+      if(add.length)parts.push(`加 <span>${add.join('、')}</span>`);
+      if(rm.length)parts.push(`去 <span class="dn">${rm.join('、')}</span>`);
+      if(ch.length)parts.push(`调 ${ch.join('，')}`);
+      if(parts.length)diff=`<div class="fx-diff">较上方：${parts.join(' · ')}</div>`;
+    }
+    return `<div class="fx">
+      <div class="fx-h">
+        <div class="l">
+          <span class="fx-date">${f.date}</span>
+          <span class="pill ${f.type==='初诊'?'g':''}">${f.type||'复诊'}</span>
+          ${f.doc?`<span class="fx-doc">${esc(f.doc)}</span>`:''}
+        </div>
+        <div class="fx-acts">
+          <button class="btn sm ghost" onclick="copyFx('${f.id}')">复制为新记录</button>
+          <button class="btn sm ghost" onclick="openFx('${f.id}')">编辑</button>
+        </div>
+      </div>
+      ${f.dx?`<div class="fx-dx">「${esc(f.dx)}」</div>`:''}
+      ${herbs?`<div class="herbs">${herbs}</div>`:''}
+      ${kept.length?`<div class="fx-note" style="margin-top:8px">共 ${kept.length} 味 · 合计 ${+tot.toFixed(2)} g</div>`:''}
+      ${diff}
+      ${(f.dose||f.avoid)?`<div class="fx-note">${f.dose?`服法：${esc(f.dose)}`:''}${f.dose&&f.avoid?' · ':''}${f.avoid?`忌口：${esc(f.avoid)}`:''}</div>`:''}
+      ${f.note?`<div class="fx-note">${esc(f.note)}</div>`:''}
+    </div>`;
+  }).join('');
+}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){renderTerm();renderDaily();renderCourse();renderWeek();renderFx();renderTree();checkBackup()}
+
+/* ============ 草稿引擎 ============ */
+const DKEY='shunshi_draft';
+const baseline={day:null,fx:null};
+let draftTimer=null;
+function readDrafts(){try{return JSON.parse(localStorage.getItem(DKEY)||'{}')}catch(e){return{}}}
+function writeDrafts(d){try{localStorage.setItem(DKEY,JSON.stringify(d))}catch(e){}}
+/* 每个日期 / 每张方子各存一份草稿，互不覆盖；30天后自动清理 */
+function setDraft(t,k,data){const d=readDrafts();d[t+'|'+k]={data,at:Date.now()};writeDrafts(d)}
+function getDraft(t,k){return readDrafts()[t+'|'+k]||null}
+function clearDraft(t,k){const d=readDrafts();delete d[t+'|'+k];writeDrafts(d)}
+function pruneDrafts(){
+  const d=readDrafts(),cut=Date.now()-30*864e5;let n=0;
+  Object.keys(d).forEach(k=>{if(!d[k]||!d[k].at||d[k].at<cut){delete d[k];n++}});
+  if(n)writeDrafts(d);
+}
+
+function flashTip(id,txt,cls){
+  const el=document.getElementById(id);if(!el)return;
+  el.textContent=txt;el.className='draft-tip on'+(cls?' '+cls:'');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);
+}
+const collect={day:collectDay,fx:collectFx};
+const dkeyOf={day:()=>curDay,fx:()=>curFx||'__new__'};
+
+/* 任何输入/点击后 350ms 自动存草稿 */
+function autoDraft(t){
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(()=>{
+    /* 弹窗已关就不要再写草稿，否则保存后会被重新写回 */
+    if(!document.getElementById('mask-'+t).classList.contains('show'))return;
+    const k=dkeyOf[t]();
+    if(JSON.stringify(collect[t]())===baseline[t]){clearDraft(t,k);return}
+    setDraft(t,k,collect[t]());
+    flashTip(t==='day'?'d-tip':'f-tip','草稿已自动保存 · '+new Date().toTimeString().slice(0,5));
+  },350);
+}
+function flushDraft(t){
+  clearTimeout(draftTimer);
+  const k=dkeyOf[t]();
+  if(JSON.stringify(collect[t]())===baseline[t])clearDraft(t,k);else setDraft(t,k,collect[t]());
+}
+function isDirty(t){return JSON.stringify(collect[t]())!==baseline[t]}
+
+['day','fx'].forEach(t=>{
+  const el=document.getElementById('mask-'+t);
+  ['input','change'].forEach(ev=>el.addEventListener(ev,()=>autoDraft(t)));
+  el.addEventListener('click',e=>{if(e.target.closest('.chip,.tg,.x,.btn.ghost.sm,button'))autoDraft(t)});
+});
+
+/* 关闭：内容一律不丢 */
+function tryClose(t){
+  const mask='mask-'+t;
+  if(!isDirty(t)){clearTimeout(draftTimer);clearDraft(t,dkeyOf[t]());closeMask(mask);return}
+  if(confirm('还有内容没有保存。\n\n点「确定」= 保存并关闭\n点「取消」= 先不保存（内容会存成草稿，下次打开自动恢复）')){
+    t==='day'?saveDay():saveFx();
+  }else{
+    flushDraft(t);closeMask(mask);
+  }
+}
+
+/* ============ 日记 ============ */
+let curDay=null;
+function collectDay(){
+  const syms=[...document.querySelectorAll('#d-sym .chip.on')].map(c=>c.textContent);
+  const med={};document.querySelectorAll('#d-med .tg').forEach(t=>med[t.dataset.k]=t.classList.contains('on'));
+  const g=id=>document.getElementById(id).value.trim();
+  return{syms,symx:g('d-symx'),score:+document.getElementById('d-score').value,med,
+    sleep:g('d-sleep'),sleepq:g('d-sleepq'),stool:g('d-stool'),diet:g('d-diet'),
+    tongue:g('d-tongue'),note:g('d-note')};
+}
+function fillDay(r){
+  r=r||{};
+  document.getElementById('d-sym').innerHTML=SYMS.map(s=>
+    `<span class="chip ${(r.syms||[]).includes(s)?'on':''}" onclick="this.classList.toggle('on')">${s}</span>`).join('');
+  const sl=curDay?slotsFor(curDay):['morning','noon','evening'];
+  document.getElementById('d-med').innerHTML=MEDS.map(m=>
+    `<div class="tg ${r.med&&r.med[m[0]]?'on':''}" data-k="${m[0]}"
+       ${sl.includes(m[0])?'':'style="display:none"'} onclick="this.classList.toggle('on')">
+       <div class="t">${m[1]}</div><div class="s">${m[2]}</div></div>`).join('');
+  const f=curDay?fxForDay(curDay):null;
+  document.getElementById('d-medhint').textContent=
+    (f&&parseSlots(f.dose))
+      ? `按 ${f.date} 方子的服法「${f.dose}」，本周只需打卡 ${MEDS.filter(m=>sl.includes(m[0])).map(m=>m[1]).join('、')}`
+      : '方子里没写服法，先按早/中/晚三次显示 —— 在问诊记录里填好「剂数 / 服法」，这里会自动跟着变';
+  const s=(id,v)=>document.getElementById(id).value=v||'';
+  s('d-symx',r.symx);s('d-sleep',r.sleep);s('d-sleepq',r.sleepq);
+  s('d-stool',r.stool);s('d-diet',r.diet);s('d-tongue',r.tongue);s('d-note',r.note);
+  document.getElementById('d-score').value=r.score||3;
+  scoreLabel();
+}
+function openDay(k){
+  curDay=k;
+  const d=parseK(k),saved=DB.days[k]||{};
+  document.getElementById('d-title').textContent=`${d.getMonth()+1}月${d.getDate()}日 · 周${WK[d.getDay()]}`;
+  fillDay(saved);
+  baseline.day=JSON.stringify(collectDay());
+  const dr=getDraft('day',k);
+  const bar=document.getElementById('d-restore');
+  if(dr&&JSON.stringify(dr.data)!==baseline.day){
+    fillDay(dr.data);bar.classList.add('show');
+    flashTip('d-tip','已恢复未保存的草稿','restored');
+  }else{bar.classList.remove('show')}
+  document.getElementById('mask-day').classList.add('show');
+}
+function scoreLabel(){document.getElementById('d-scorelab').textContent=SCORE[+document.getElementById('d-score').value]}
+function saveDay(){
+  clearTimeout(draftTimer);
+  DB.days[curDay]=collectDay();
+  save();clearDraft('day',curDay);closeMask('mask-day');render();
+}
+function delDay(){
+  clearTimeout(draftTimer);
+  if(DB.days[curDay]&&!confirm('删除这一天的记录？'))return;
+  delete DB.days[curDay];save();clearDraft('day',curDay);closeMask('mask-day');render();
+}
+
+/* ============ 药材词典（本地，无需联网） ============ */
+const HERBS=[...new Set((
+'人参 党参 太子参 西洋参 黄芪 炙黄芪 白术 炒白术 苍术 山药 甘草 甘草片 炙甘草 大枣 当归 熟地黄 生地黄 白芍 赤芍 阿胶 何首乌 制何首乌 龙眼肉 枸杞子 女贞子 墨旱莲 桑椹 黑芝麻 巴戟天 淫羊藿 杜仲 续断 补骨脂 益智仁 菟丝子 沙苑子 肉苁蓉 锁阳 核桃仁 北沙参 南沙参 麦冬 天冬 石斛 玉竹 黄精 百合 桑寄生 龟甲 鳖甲 '+
+'麻黄 桂枝 紫苏叶 生姜 香薷 荆芥 防风 羌活 白芷 细辛 藁本 苍耳子 辛夷 薄荷 牛蒡子 炒牛蒡子 蝉蜕 桑叶 菊花 野菊花 蔓荆子 柴胡 升麻 葛根 淡豆豉 '+
+'石膏 知母 芦根 天花粉 淡竹叶 栀子 夏枯草 决明子 黄芩 黄连 黄柏 龙胆 苦参 玄参 牡丹皮 紫草 金银花 连翘 穿心莲 大青叶 板蓝根 蒲公英 紫花地丁 重楼 白头翁 马齿苋 鱼腥草 射干 山豆根 青蒿 地骨皮 白薇 银柴胡 胡黄连 '+
+'大黄 芒硝 番泻叶 芦荟 火麻仁 郁李仁 '+
+'独活 威灵仙 木瓜 蚕沙 伸筋草 徐长卿 秦艽 防己 桑枝 豨莶草 络石藤 海风藤 五加皮 狗脊 千年健 '+
+'藿香 佩兰 厚朴 砂仁 豆蔻 草豆蔻 草果 '+
+'茯苓 茯神 猪苓 泽泻 薏苡仁 炒薏苡仁 冬瓜皮 玉米须 车前子 滑石 通草 瞿麦 萹蓄 地肤子 海金沙 石韦 萆薢 茵陈 金钱草 虎杖 '+
+'附子 制附子 干姜 炮姜 肉桂 吴茱萸 小茴香 丁香 高良姜 花椒 '+
+'陈皮 青皮 枳实 枳壳 木香 沉香 檀香 降香 川楝子 乌药 荔枝核 香附 佛手 香橼 玫瑰花 绿萼梅 薤白 大腹皮 甘松 九香虫 柿蒂 '+
+'山楂 焦山楂 神曲 六神曲 麦芽 炒麦芽 谷芽 莱菔子 鸡内金 '+
+'槟榔 使君子 '+
+'小蓟 大蓟 地榆 槐花 侧柏叶 白茅根 三七 三七粉 茜草 蒲黄 白及 仙鹤草 血余炭 艾叶 '+
+'川芎 延胡索 郁金 姜黄 乳香 没药 五灵脂 丹参 红花 西红花 桃仁 燀桃仁 益母草 泽兰 牛膝 川牛膝 怀牛膝 鸡血藤 王不留行 月季花 土鳖虫 自然铜 苏木 骨碎补 莪术 三棱 水蛭 '+
+'半夏 法半夏 姜半夏 天南星 胆南星 白芥子 旋覆花 白前 桔梗 川贝母 浙贝母 瓜蒌 瓜蒌子 炒瓜蒌子 瓜蒌皮 炒瓜蒌皮 竹茹 天竺黄 前胡 昆布 海藻 海蛤壳 苦杏仁 炒苦杏仁 紫苏子 百部 紫菀 款冬花 枇杷叶 桑白皮 葶苈子 白果 '+
+'磁石 煅磁石 龙骨 煅龙骨 琥珀 酸枣仁 炒酸枣仁 柏子仁 灵芝 首乌藤 合欢皮 合欢花 远志 淮小麦 浮小麦 '+
+'石决明 珍珠母 牡蛎 煅牡蛎 代赭石 刺蒺藜 罗布麻 钩藤 天麻 地龙 全蝎 蜈蚣 僵蚕 '+
+'石菖蒲 冰片 '+
+'五味子 乌梅 五倍子 诃子 肉豆蔻 赤石脂 山茱萸 覆盆子 桑螵蛸 海螵蛸 金樱子 莲子 莲子心 芡实 椿皮 '+
+'红景天 绞股蓝 银杏叶 胖大海 青果 木蝴蝶 玉蝴蝶 岗梅根 布渣叶 鸡骨草'
+).trim().split(/\s+/))];
+
+const PREP=['','先煎','后下','包煎','烊化','另煎','冲服','用时捣碎','打碎','生用','制','自备'];
+
+/* ============ 药方 ============ */
+let curFx=null;
+function addHerbRow(h){
+  h=h||{};
+  const mode=(h.m==='b'||(!h.m&&h.q&&h.s))?'b':'g';
+  const w=document.createElement('div');w.className='hr';w.dataset.mode=mode;
+  w.innerHTML=`<span class="idx"></span>
+    <div class="nm-wrap">
+      <input type="text" class="nm" placeholder="药名" autocomplete="off" value="${esc(h.n)}">
+      <div class="ac"></div>
+    </div>
+    <div class="dose">
+      <button type="button" class="mode" title="切换：克 / 袋">${mode==='b'?'袋':'克'}</button>
+      <input type="text" class="q" inputmode="decimal" placeholder="袋" value="${esc(h.q)}">
+      <span class="mul">×</span>
+      <input type="text" class="g" inputmode="decimal" placeholder="${mode==='b'?'规格':'克数'}" value="${esc(mode==='b'?h.s:h.d)}">
+      <span class="unit">g</span>
+      <span class="tot"></span>
+    </div>
+    <select class="px">${PREP.map(p=>`<option value="${p}"${(h.x||'')===p?' selected':''}>${p||'无（同煎）'}</option>`).join('')}</select>
+    <span class="x" title="删除这一味">×</span>`;
+  document.getElementById('f-herbs').appendChild(w);
+  rowTotal(w);
+  return w;
+}
+function rowVal(r){
+  const q=parseFloat(r.querySelector('.q').value),g=parseFloat(r.querySelector('.g').value);
+  if(r.dataset.mode==='b')return(isFinite(q)&&isFinite(g))?q*g:NaN;
+  return isFinite(g)?g:NaN;
+}
+function rowTotal(r){
+  const v=rowVal(r);
+  r.querySelector('.tot').textContent=(r.dataset.mode==='b'&&isFinite(v))?('= '+(+v.toFixed(2))+'g'):'';
+}
+function renumber(){
+  const rows=[...document.querySelectorAll('#f-herbs .hr')];
+  let n=0;
+  rows.forEach(r=>{r.querySelector('.idx').textContent=r.querySelector('.nm').value.trim()?(++n):''});
+  let sum=0,cnt=0,bad=false;
+  rows.forEach(r=>{
+    if(!r.querySelector('.nm').value.trim())return;
+    cnt++;const v=rowVal(r);
+    if(isFinite(v))sum+=v;else bad=true;
+  });
+  const el=document.getElementById('f-hsum');
+  el.innerHTML=cnt
+    ? `<span>共 <b>${cnt}</b> 味${bad?' <span class="warn">· 有剂量没填完</span>':''}</span><span>合计 <b>${+sum.toFixed(2)}</b> g</span>`
+    : `<span style="opacity:.6">填入药名后，这里会显示味数和合计克数，可与单子上的「单贴重量」核对</span><span></span>`;
+}
+
+/* --- 药名联想 --- */
+function acClose(){document.querySelectorAll('#f-herbs .ac.show').forEach(b=>{b.classList.remove('show');b.innerHTML=''})}
+function acOpen(inp){
+  const box=inp.parentNode.querySelector('.ac'),v=inp.value.trim();
+  if(!v){box.classList.remove('show');return}
+  const pre=[],sub=[];
+  HERBS.forEach(h=>{if(h===v)return;h.startsWith(v)?pre.push(h):(h.includes(v)&&sub.push(h))});
+  const list=pre.concat(sub).slice(0,12);
+  if(!list.length){box.classList.remove('show');return}
+  box.innerHTML=list.map(h=>`<div>${h}</div>`).join('');
+  box.classList.add('show');
+}
+function acPick(inp,txt){
+  inp.value=txt;acClose();renumber();
+  const r=inp.closest('.hr');r.querySelector(r.dataset.mode==='b'?'.q':'.g').focus();
+  autoDraft('fx');
+}
+
+const HW=document.getElementById('f-herbs');
+HW.addEventListener('input',e=>{
+  const r=e.target.closest('.hr');if(!r)return;
+  if(e.target.classList.contains('nm')){
+    acOpen(e.target);
+    /* 在最后一行输入药名时自动追加空行 */
+    if(e.target.value.trim()&&r===HW.lastElementChild){addHerbRow();}
+  }
+  rowTotal(r);renumber();
+});
+HW.addEventListener('change',e=>{const r=e.target.closest('.hr');if(r){rowTotal(r);renumber()}});
+HW.addEventListener('click',e=>{
+  const r=e.target.closest('.hr');if(!r)return;
+  if(e.target.closest('.ac div')){acPick(r.querySelector('.nm'),e.target.textContent);return}
+  if(e.target.classList.contains('mode')){
+    const b=r.dataset.mode==='b';
+    r.dataset.mode=b?'g':'b';
+    e.target.textContent=b?'克':'袋';
+    r.querySelector('.g').placeholder=b?'克数':'规格';
+    rowTotal(r);renumber();autoDraft('fx');return;
+  }
+  if(e.target.classList.contains('x')){
+    if(HW.children.length>1)r.remove();else{r.querySelectorAll('input').forEach(i=>i.value='')}
+    renumber();autoDraft('fx');
+  }
+});
+HW.addEventListener('keydown',e=>{
+  if(!e.target.classList.contains('nm'))return;
+  const box=e.target.parentNode.querySelector('.ac');
+  if(!box.classList.contains('show')){
+    if(e.key==='Enter'){e.preventDefault();e.target.closest('.hr').querySelector('.g').focus()}
+    return;
+  }
+  const items=[...box.children],cur=items.findIndex(d=>d.classList.contains('sel'));
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    const n=e.key==='ArrowDown'?(cur+1)%items.length:(cur<=0?items.length-1:cur-1);
+    items.forEach(d=>d.classList.remove('sel'));items[n].classList.add('sel');
+    items[n].scrollIntoView({block:'nearest'});
+  }else if(e.key==='Enter'||e.key==='Tab'){
+    if(cur>-1){e.preventDefault();acPick(e.target,items[cur].textContent)}
+    else{acClose()}
+  }else if(e.key==='Escape'){e.preventDefault();acClose()}
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.nm-wrap'))acClose()});
+
+function collectFx(){
+  const herbs=[...document.querySelectorAll('#f-herbs .hr')].map(r=>{
+    const n=r.querySelector('.nm').value.trim();
+    const q=r.querySelector('.q').value.trim(),g=r.querySelector('.g').value.trim();
+    const m=r.dataset.mode,v=rowVal(r);
+    return m==='b'
+      ? {n,d:isFinite(v)?String(+v.toFixed(2)):'',x:r.querySelector('.px').value,m:'b',q,s:g}
+      : {n,d:g,x:r.querySelector('.px').value,m:'g'};
+  });
+  const g=id=>document.getElementById(id).value.trim();
+  return{date:g('f-date'),doc:g('f-doc'),type:document.getElementById('f-type').value,
+    dx:g('f-dx'),herbs,dose:g('f-dose'),avoid:g('f-avoid'),note:g('f-note')};
+}
+function fillFx(f){
+  f=f||{};
+  const s=(id,v)=>document.getElementById(id).value=v||'';
+  s('f-date',f.date||key(today));s('f-doc',f.doc);s('f-dx',f.dx);
+  s('f-dose',f.dose);s('f-avoid',f.avoid);s('f-note',f.note);
+  document.getElementById('f-type').value=f.type||(DB.fx.length?'复诊':'初诊');
+  HW.innerHTML='';
+  const hs=(f.herbs&&f.herbs.length)?f.herbs.concat([{}]):[{},{},{},{},{},{},{},{}];
+  hs.forEach(h=>addHerbRow(h));
+  renumber();renderAvoidChips();doseHint();
+}
+function openFx(id,preset){
+  curFx=id||null;
+  const f=id?DB.fx.find(x=>x.id===id):null;
+  document.getElementById('f-title').textContent=f?'编辑问诊记录':'记一次问诊';
+  document.getElementById('f-reuse').style.display=(!f&&!preset&&DB.fx.length)?'':'none';
+  document.getElementById('f-paste').value='';document.getElementById('f-pres').innerHTML='';
+  fillFx(f);
+  baseline.fx=JSON.stringify(collectFx());
+  const bar=document.getElementById('f-restore');bar.classList.remove('show');
+  if(preset){
+    fillFx(preset);
+    flashTip('f-tip','已沿用上次方子 · 改完记得保存','restored');
+  }else{
+    const dr=getDraft('fx',curFx||'__new__');
+    if(dr&&JSON.stringify(dr.data)!==baseline.fx){
+      fillFx(dr.data);bar.classList.add('show');
+      flashTip('f-tip','已恢复未保存的草稿','restored');
+    }
+  }
+  document.getElementById('mask-fx').classList.add('show');
+}
+/* ============ 粘贴识别 ============ */
+const HBYCHAR={};
+HERBS.forEach(h=>{(HBYCHAR[h[0]]=HBYCHAR[h[0]]||[]).push(h)});
+Object.values(HBYCHAR).forEach(a=>a.sort((x,y)=>y.length-x.length));
+const PREPRX=/先煎|后下|包煎|烊化|另煎|冲服|用时捣碎|打碎|生用|自备/;
+
+/* OCR 常见误认修正 */
+function fixOcr(t){
+  return t
+    .replace(/萎/g,'蒌')
+    .replace(/[锻段](?=磁石|牡蛎|龙骨|石膏|赭石)/g,'煅')
+    .replace(/[婵蝉禅](?=桃仁)/g,'燀')
+    .replace(/[怀准淮](?=小麦)/g,'淮')
+    .replace(/旁(?=子)/g,'蒡')
+    .replace(/桅子/g,'栀子')
+    .replace(/白木(?![耳通])/g,'白术')
+    .replace(/苡仁/g,'薏苡仁').replace(/薏薏苡仁/g,'薏苡仁');
+}
+function cleanRx(t){
+  return fixOcr(String(t||'')
+    .replace(/[（]/g,'(').replace(/[）]/g,')').replace(/[：]/g,':').replace(/[；]/g,';')
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+    /* ① 表头 / 身份字段整行剔除，连同后面的号码 */
+    .replace(/(处方号|门诊号|住院号|医保号|就诊卡|卡号|病案号|发票|流水号|条码|收费|金额|总计|电话|手机|年龄|性别|姓[ \t]*名|科[ \t]*别|开单|执业|药师|核对|发药)[ \t]*[:;][^\n]*/g,' ')
+    /* 落单的长号码（剂量不可能有4位数） */
+    .replace(/(^|[^\d.])\d{4,}(?![\d.]*\s*(?:g|克))/g,'$1 ')
+    .replace(/\((?:甲|乙|丙|溯源|自费|医保|统|自备|颗粒|进口|免煎)\)/g,'')
+    .replace(/[|｜┃│·•口■●▪]/g,' ')
+    .replace(/[□◇◆]/g,' '));
+}
+function parseRx(raw){
+  /* 表头信息要在"剔除号码"之前抓，否则日期里的 2026 会被当成号码删掉 */
+  const soft=fixOcr(String(raw||'')
+    .replace(/[（]/g,'(').replace(/[）]/g,')').replace(/[：]/g,':').replace(/[；]/g,';')
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));
+  let t=cleanRx(raw||'');
+  const meta={};let m;
+  if(m=soft.match(/处方日期\s*[:;]?\s*(\d{4})[-\/年.](\d{1,2})[-\/月.](\d{1,2})/))
+    meta.date=`${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  else if(m=soft.match(/(20\d{2})[-\/年](\d{1,2})[-\/月](\d{1,2})/))
+    meta.date=`${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  if(m=soft.match(/(?:单贴重量|单剂总重量|单剂重量|每剂重量|单帖重量|总重量)[^\d]{0,10}([\d.]+)/))meta.weight=parseFloat(m[1]);
+  if(m=soft.match(/([一-龥]{2,12}(?:中医医院|中医院|人民医院|中西医结合医院|医院|中医馆|国医馆|门诊部|诊所)(?:\([^)]{1,12}\))?)/))meta.doc=m[1];
+  const ji=soft.match(/(\d+)\s*剂(?![数量])/), usage=soft.match(/(?:服用方法|用法用量|用法|服法)\s*:?\s*([^\n]{2,50})/);
+  if(ji||usage)meta.dose=[ji?ji[1]+'剂':'',usage?usage[1].trim():''].filter(Boolean).join('，');
+  if((m=soft.match(/诊\s*断\s*:[ \t]*([^\n]{2,40})/))&&!/处方|日期|医保|门诊|科别|姓\s*名/.test(m[1]))meta.dx=m[1].trim();
+
+  /* ⓪ AI 整理版常在药方后面附「功效简析 / 服药小贴士」，那些段落会重复提到药名，
+        必须在扫描前切掉，否则会多出几十味没有剂量的"幽灵药" */
+  const CUT=/煎药特殊要求|特殊煎[煮法]|煎煮要求|功效简析|功效分析|方剂整体|整体功效|方解|按语|服药小贴士|温馨提示|注意事项|配套联系|联系方式|日间客服|夜间客服|客服电话|禁忌提示/;
+  const ci=t.search(CUT);
+  if(ci>60)t=t.slice(0,ci);
+
+  /* ② 药名可能被 OCR 换行截断（「炒瓜\n蒌子」），
+        所以在"去掉所有空白"的压缩串上找药名，再用索引映射回原文取后续文字 */
+  let cp='';const map=[];
+  for(let i=0;i<t.length;i++)if(!/\s/.test(t[i])){cp+=t[i];map.push(i)}
+  const hits=[];
+  for(let i=0;i<cp.length;){
+    const cand=HBYCHAR[cp[i]];let hit=null;
+    if(cand)for(const h of cand){if(cp.startsWith(h,i)){hit=h;break}}
+    if(hit){hits.push({n:hit,ce:i+hit.length,oe:map[i+hit.length-1]+1});i+=hit.length}
+    else i++;
+  }
+  /* ③ 整张单子是"按袋"格式时，只接受带单位的剂量，绝不猜裸数字 */
+  const strict=(t.match(/g\s*\/\s*袋|克\s*\/\s*袋/g)||[]).length>=3;
+  const OK=(v,lo,hi)=>isFinite(v)&&v>=lo&&v<=hi;
+
+  const parsed=hits.map((h,k)=>{
+    const stopO=k+1<hits.length?map[hits[k+1].ce-hits[k+1].n.length]:t.length;
+    const tail=t.slice(h.oe,Math.min(stopO,h.oe+30)).replace(/\s+/g,' ');
+    /* 煎法只认紧跟在药名后面的那一小段，否则会串到下一味头上 */
+    const cTail=cp.slice(h.ce,h.ce+8);
+    const px=((tail.slice(0,9)+' '+cTail).match(PREPRX)||[''])[0];
+    let q='',s='',d='',mode='g';
+    const mm=tail.match(/(\d+(?:\.\d+)?)\s*[×*xX]\s*(\d+(?:\.\d+)?)\s*(?:g|克)?/);
+    const nums=(tail.match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+    if(mm&&OK(+mm[1],0.5,30)&&OK(+mm[2],0.5,200)){mode='b';q=mm[1];s=mm[2];}
+    else if(/袋|包/.test(tail)&&nums.length>=2&&OK(nums[0],1,30)&&OK(nums[1],0.5,200)){
+      mode='b';q=String(nums[0]);s=String(nums[1]);
+    }else{
+      const one=tail.match(/(\d+(?:\.\d+)?)\s*(?:g|克|G|剂?克)/);
+      if(one&&OK(+one[1],0.1,500))d=one[1];
+      /* ④ 非严格模式下，后面只有孤零零一个合理数字才敢当克数用 */
+      else if(!strict&&nums.length===1&&OK(nums[0],0.5,500))d=String(nums[0]);
+    }
+    if(mode==='b'){
+      const v=parseFloat(q)*parseFloat(s);
+      return OK(v,0.5,600)?{n:h.n,m:'b',q,s,d:String(+v.toFixed(2)),x:px}
+                          :{n:h.n,m:'g',d:'',x:px};
+    }
+    return{n:h.n,m:'g',d,x:px};
+  });
+  /* ⑤ 同一味药被提到多次时合并，优先保留带剂量的那条；
+        认出药名但没抓到剂量的仍然保留，留空让人补 —— 比凭空消失强 */
+  const seen=new Map(),herbs=[];
+  parsed.forEach(h=>{
+    if(!seen.has(h.n)){seen.set(h.n,h);herbs.push(h);return}
+    const old=seen.get(h.n);
+    if(!old.d&&h.d)Object.assign(old,h);
+    else if(!old.x&&h.x)old.x=h.x;
+  });
+
+  /* ⑥ 可信度闸门：剂量缺口大 或 与单贴重量对不上，说明表格被识别软件打乱了，
+        这种情况下剩下那些"看起来填上了"的数字同样不可信 —— 全部清空。
+        填错的数字是静默错误（看不出来），留空是显式缺失（一眼看到）。 */
+  const filled=herbs.filter(h=>h.d).length;
+  const sum=+herbs.reduce((a,h)=>a+(parseFloat(h.d)||0),0).toFixed(2);
+  let trust=true,why='';
+  if(herbs.length>=3){
+    if(filled/herbs.length<0.8){trust=false;why='剂量与药名没对齐（识别软件把表格顺序打乱了）';}
+    else if(meta.weight&&Math.abs(sum-meta.weight)>0.05){trust=false;why=`合计 ${sum}g 与单贴重量 ${meta.weight}g 对不上`;}
+  }
+  if(!trust)herbs.forEach(h=>{h.m='g';h.d='';delete h.q;delete h.s});
+  return{herbs,meta,strict,trust,why};
+}
+
+function parsePaste(){
+  const raw=document.getElementById('f-paste').value;
+  const res=document.getElementById('f-pres');
+  if(!raw.trim()){res.innerHTML='<span class="bad">先把识别出来的文字粘贴进来</span>';return}
+  const{herbs,meta,trust,why}=parseRx(raw);
+  if(!herbs.length){
+    res.innerHTML='<span class="bad">没认出药名 —— 可能识别文字太乱，或者是不常见的药材，手动填一下吧</span>';return;
+  }
+  const cur=collectFx();
+  if(cur.herbs.some(h=>h.n)&&!confirm(`识别到 ${herbs.length} 味药。\n\n继续会替换掉现在已经填的方药内容，确定吗？`))return;
+
+  const keep=id=>document.getElementById(id).value.trim();
+  fillFx({
+    date:meta.date||keep('f-date')||key(today),
+    doc:keep('f-doc')||meta.doc||'',
+    type:document.getElementById('f-type').value,
+    dx:keep('f-dx')||meta.dx||'',
+    herbs,
+    dose:keep('f-dose')||meta.dose||'',
+    avoid:keep('f-avoid'),
+    note:keep('f-note')
+  });
+  const sum=+herbs.reduce((a,h)=>a+(parseFloat(h.d)||0),0).toFixed(2);
+  const miss=herbs.filter(h=>!h.d).map(h=>h.n);
+  let out;
+  if(!trust){
+    out=`<span class="ok">药名已填好 <b>${herbs.length}</b> 味 ✓</span> · <span class="bad">剂量全部留空</span><br>`
+      +`原因：${why}。<b>宁可留空也不填错的数字</b> —— 填错了看不出来，留空一眼就知道要补。<br>`
+      +`请对照原单把克数补上；或换微信「扫一扫」、豆包拍照识别再试一次，它们保持表格对齐的能力更好。`;
+  }else{
+    out=`识别到 <b>${herbs.length}</b> 味 · 合计 <b>${sum}</b> g`;
+    if(meta.weight)out+=Math.abs(sum-meta.weight)<0.05
+      ? ` · <span class="ok">与单贴重量 ${meta.weight}g 一致 ✓</span>`
+      : ` · <span class="bad">单贴重量是 ${meta.weight}g，差 ${+Math.abs(sum-meta.weight).toFixed(2)}g</span>`;
+    if(miss.length)out+=`<br><span class="bad">${miss.length} 味待补剂量：</span>${miss.join('、')}`;
+  }
+  res.innerHTML=out;
+  autoDraft('fx');
+}
+
+/* ============ 忌口：常用项 + 自由填写 ============ */
+const AVOIDS=['生冷','辛辣','油腻','海鲜','牛羊肉','萝卜','绿豆','浓茶','咖啡','酒','甜食','豆类','糯米','韭菜','冰饮','熬夜','发物','生蒜','芒果','榴莲'];
+const splitAv=v=>String(v||'').split(/[、,，;；\/]+/).map(x=>x.trim()).filter(Boolean);
+function renderAvoidChips(){
+  const cur=splitAv(document.getElementById('f-avoid').value);
+  document.getElementById('f-avoidchips').innerHTML=AVOIDS.map(a=>
+    `<span class="chip ${cur.includes(a)?'on':''}" data-a="${a}">${a}</span>`).join('');
+}
+function doseHint(){
+  const sl=parseSlots(document.getElementById('f-dose').value);
+  document.getElementById('f-dosehint').textContent=sl
+    ? `已识别为「${MEDS.filter(m=>sl.includes(m[0])).map(m=>m[1]).join('、')}」服用 —— 这段时间的每日打卡只会显示这几格`
+    : '写清「分早晚两次温服」这类字样，每日打卡会自动只显示需要的格子';
+}
+document.getElementById('f-avoidchips').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;
+  const inp=document.getElementById('f-avoid');
+  const cur=splitAv(inp.value),a=c.dataset.a,i=cur.indexOf(a);
+  if(i>=0)cur.splice(i,1);else cur.push(a);
+  inp.value=cur.join('、');
+  renderAvoidChips();autoDraft('fx');
+});
+document.getElementById('f-avoid').addEventListener('input',renderAvoidChips);
+
+function lastFx(){return [...DB.fx].sort((a,b)=>b.date.localeCompare(a.date))[0]}
+function reuseLast(){
+  const s=lastFx();if(!s)return;
+  fillFx({...s,date:key(today),type:'复诊'});
+  document.getElementById('f-reuse').style.display='none';
+  flashTip('f-tip','已沿用 '+s.date+' 的方子 · 改完记得保存','restored');
+  autoDraft('fx');
+}
+function copyFx(id){
+  const s=DB.fx.find(x=>x.id===id);if(!s)return;
+  openFx(null,{...s,date:key(today),type:'复诊'});
+  autoDraft('fx');
+}
+function saveFx(){
+  clearTimeout(draftTimer);
+  const dk=curFx||'__new__',c=collectFx();
+  const o={id:curFx||('f'+Date.now()),date:c.date||key(today),doc:c.doc,type:c.type,
+    dx:c.dx,herbs:c.herbs.filter(h=>h.n),dose:c.dose,avoid:c.avoid,note:c.note};
+  if(curFx){DB.fx=DB.fx.map(x=>x.id===curFx?o:x)}else{DB.fx.push(o)}
+  save();clearDraft('fx',dk);closeMask('mask-fx');render();
+}
+function delFx(){
+  clearTimeout(draftTimer);
+  const dk=curFx||'__new__';
+  if(!curFx){clearDraft('fx',dk);closeMask('mask-fx');return}
+  if(confirm('删除这条问诊记录？')){DB.fx=DB.fx.filter(x=>x.id!==curFx);save();clearDraft('fx',dk);closeMask('mask-fx');render()}
+}
+
+/* ============ 摘要 ============ */
+function openSummary(){
+  const days=Object.keys(DB.days).sort();
+  const last=[...DB.fx].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const from=last?last.date:(days[0]||key(today));
+  const rng=days.filter(k=>k>=from);
+  const cnt={};let sc=[],medT=0,medD=0;
+  rng.forEach(k=>{
+    const r=DB.days[k];
+    (r.syms||[]).concat(r.symx?r.symx.split(/[、,，]/).filter(Boolean):[]).forEach(s=>cnt[s]=(cnt[s]||0)+1);
+    if(r.score)sc.push(r.score);
+    if(r.med){const sl=slotsFor(k);MEDS.filter(m=>sl.includes(m[0])).forEach(m=>{medT++;if(r.med[m[0]])medD++})}
+  });
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const avg=sc.length?(sc.reduce((a,b)=>a+b,0)/sc.length).toFixed(1):'—';
+  const rows=rng.slice(-21).map(k=>{
+    const r=DB.days[k],d=parseK(k);
+    const syms=(r.syms||[]).concat(r.symx?r.symx.split(/[、,，]/).filter(Boolean):[]).join('、')||'—';
+    const sl=slotsFor(k);
+    const m=MEDS.filter(x=>sl.includes(x[0])).map(x=>(r.med&&r.med[x[0]])?x[1]:'·').join(' ')||'—';
+    return `<tr><td class="d">${d.getMonth()+1}/${d.getDate()}</td><td>${esc(syms)}</td>
+      <td>${SCORE[r.score||3]}</td><td>${m}</td>
+      <td>${esc([r.sleep,r.sleepq,r.stool].filter(Boolean).join(' · ')||'—')}</td>
+      <td>${esc(r.note||'')}</td></tr>`;
+  }).join('');
+  const fxHtml=last?`
+    <h5>当前所服方 · ${last.date}${last.doc?' · '+esc(last.doc):''}</h5>
+    ${last.dx?`<div class="kv" style="margin-bottom:8px"><span>辨证：<b>${esc(last.dx)}</b></span></div>`:''}
+    <div style="font-family:var(--serif);font-size:15.5px;line-height:2.15;color:var(--ink)">
+      ${(last.herbs||[]).map(h=>`${esc(h.n)} ${esc(h.d||'')}${h.x?`（${esc(h.x)}）`:''}`).join('　')}
+    </div>
+    ${(last.dose||last.avoid)?`<div class="kv" style="margin-top:9px">${last.dose?`<span>服法：<b>${esc(last.dose)}</b></span>`:''}${last.avoid?`<span>忌口：<b>${esc(last.avoid)}</b></span>`:''}</div>`:''}
+  `:'<h5>当前所服方</h5><div style="color:var(--ink-3);font-size:12.5px">尚未记录</div>';
+
+  document.getElementById('sumbody').innerHTML=`
+    <div class="sum-title">
+      <h4>复诊摘要</h4>
+      <p>${from} — ${key(today)} · 共 ${rng.length} 天记录 · 生成于 ${key(today)}</p>
+    </div>
+    <div class="sum-rule"></div>
+    ${fxHtml}
+    <h5>这段时间的总体情况</h5>
+    <div class="kv">
+      ${(()=>{const c=currentCourse();if(!c)return'';
+        const s=courseStats(c),dn=Math.min(Math.max(s.elapsed,1),c.days);
+        const lf=Math.round((c.end-today)/864e5)+1;
+        return `<span>疗程：<b>第 ${dn} / ${c.days} 天</b>${lf>0?`（还剩 ${lf} 天）`:'（已服完）'}</span>`;})()}
+      <span>平均状态：<b>${avg} / 5</b></span>
+      <span>服药依从：<b>${medT?Math.round(medD/medT*100):0}%</b>（${medD}/${medT} 次）</span>
+      <span>记录天数：<b>${rng.length}</b></span>
+    </div>
+    <h5>出现最多的症状</h5>
+    <div class="kv">${top.length?top.map(([s,n])=>`<span>${esc(s)} <b>${n}天</b></span>`).join(''):'<span style="color:var(--ink-3)">暂无</span>'}</div>
+    <h5>逐日记录（最近 21 天）</h5>
+    <table>
+      <thead><tr><th>日期</th><th>症状</th><th>状态</th><th>服药</th><th>睡眠·二便</th><th>备注</th></tr></thead>
+      <tbody>${rows||'<tr><td colspan="6" style="color:var(--ink-3)">暂无记录</td></tr>'}</tbody>
+    </table>
+    <div class="foot">本摘要由个人记录自动整理，仅供就诊时向医师说明情况使用，不构成任何诊断或治疗建议。<br>顺时 · 中医调理起居录</div>`;
+  document.getElementById('mask-sum').classList.add('show');
+}
+
+/* ============ 导入导出 ============ */
+function exportJSON(){
+  const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=`顺时备份_${key(today)}.json`;a.click();
+  localStorage.setItem('shunshi_lastExport',key(today));
+  checkBackup();
+}
+
+/* ============ 备份提醒 ============ */
+function daysBetween(a,b){return Math.round((parseK(b)-parseK(a))/864e5)}
+function checkBackup(){
+  const el=document.getElementById('banner'),n=Object.keys(DB.days).length+DB.fx.length;
+  const snz=localStorage.getItem('shunshi_snooze'),last=localStorage.getItem('shunshi_lastExport');
+  el.classList.remove('show');
+  if(n<3)return;
+  if(snz&&daysBetween(snz,key(today))<3)return;
+  let msg='';
+  if(!last)msg=`你已经记录了 ${n} 条内容，但还没备份过。这些数据只存在这台设备的浏览器里，清理缓存就会消失——建议现在导出一份。`;
+  else if(daysBetween(last,key(today))>=7)msg=`距上次备份已经 ${daysBetween(last,key(today))} 天了。导出一份存到网盘或发给自己，几秒钟的事。`;
+  if(msg){document.getElementById('banner-txt').textContent=msg;el.classList.add('show')}
+}
+function snoozeBackup(){localStorage.setItem('shunshi_snooze',key(today));checkBackup()}
+
+/* ============ 错误捕获 / 问题报告 ============ */
+const ERRK='shunshi_errors';
+function logErr(o){
+  try{
+    const a=JSON.parse(localStorage.getItem(ERRK)||'[]');
+    a.push(Object.assign({t:new Date().toISOString()},o));
+    localStorage.setItem(ERRK,JSON.stringify(a.slice(-25)));
+  }catch(e){}
+}
+window.addEventListener('error',e=>logErr({msg:e.message,src:(e.filename||'').split('/').pop(),ln:e.lineno,col:e.colno,stack:(e.error&&e.error.stack||'').slice(0,600)}));
+window.addEventListener('unhandledrejection',e=>logErr({msg:'promise: '+(e.reason&&e.reason.message||e.reason),stack:(e.reason&&e.reason.stack||'').slice(0,600)}));
+
+function exportDiag(){
+  const days=Object.keys(DB.days);
+  const diag={
+    生成时间:new Date().toISOString(),
+    版本:'shunshi_v1',
+    浏览器:navigator.userAgent,
+    屏幕:`${screen.width}x${screen.height} @${devicePixelRatio}`,
+    语言:navigator.language,
+    字号档位:ZOOMS[zi][1],
+    统计:{
+      记录天数:days.length,
+      最早记录:days.sort()[0]||null,
+      最新记录:days.slice(-1)[0]||null,
+      方子数:DB.fx.length,
+      每方药味数:DB.fx.map(f=>(f.herbs||[]).length),
+      有备注的天数:days.filter(k=>DB.days[k].note).length,
+      存储占用字节:JSON.stringify(DB).length
+    },
+    错误日志:JSON.parse(localStorage.getItem(ERRK)||'[]')
+  };
+  const b=new Blob([JSON.stringify(diag,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=`顺时问题报告_${key(today)}.json`;a.click();
+  alert('已生成问题报告。\n\n里面只有错误日志和统计数字，没有你记录的任何症状、备注或药方内容，可以放心发给开发者。');
+}
+function importJSON(inp){
+  const f=inp.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{try{
+    const d=JSON.parse(rd.result);
+    if(!confirm('导入将覆盖当前所有记录，确定吗？'))return;
+    DB={days:d.days||{},fx:d.fx||[]};save();render();alert('导入成功');
+  }catch(e){alert('文件格式不对')}};
+  rd.readAsText(f);inp.value='';
+}
+/* ============ 字号 ============ */
+const ZOOMS=[[1,'标准'],[1.15,'大'],[1.3,'特大']];
+let zi=+(localStorage.getItem('shunshi_zoom')||0);
+function applyZoom(){
+  const[z,lab]=ZOOMS[zi];
+  document.documentElement.style.setProperty('--zoom',z);
+  document.getElementById('zbtn').textContent='字号 · '+lab;
+  localStorage.setItem('shunshi_zoom',zi);
+}
+function cycleZoom(){zi=(zi+1)%ZOOMS.length;applyZoom()}
+
+function closeMask(id){document.getElementById(id).classList.remove('show')}
+/* Esc：先把草稿落盘再关，绝不丢内容 */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(document.getElementById('mask-day').classList.contains('show')){flushDraft('day');closeMask('mask-day');return}
+  if(document.getElementById('mask-fx').classList.contains('show')){flushDraft('fx');closeMask('mask-fx');return}
+  closeMask('mask-sum');
+});
+/* 关标签页 / 刷新前的最后一道保险 */
+window.addEventListener('beforeunload',()=>{
+  if(document.getElementById('mask-day').classList.contains('show'))flushDraft('day');
+  if(document.getElementById('mask-fx').classList.contains('show'))flushDraft('fx');
+});
+
+/* ============ 跨零点自动翻新 ============ */
+/* 页面开着过夜时，日签、节气配色、「今天」高亮、疗程剩余天数都要跟着跳 */
+function checkRollover(){
+  const now=dayStart(new Date());
+  if(key(now)===key(today))return;
+  const onThisWeek=key(weekStart(anchor))===key(weekStart(today));
+  today=now;
+  if(onThisWeek)anchor=new Date(today);   // 停在本周才自动翻页，翻到往期的不动
+  render();
+}
+setInterval(checkRollover,30000);
+window.addEventListener('focus',checkRollover);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRollover()});
+
+pruneDrafts();
+applyZoom();
+render();
+checkBackup();
+</script>
+</body>
+</html>
